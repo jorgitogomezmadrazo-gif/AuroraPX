@@ -1,0 +1,5 @@
+node_modules
+.git
+views/dist/*
+src/.shutdown
+debug.log
