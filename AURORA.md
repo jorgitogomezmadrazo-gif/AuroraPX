@@ -1,21 +1,26 @@
-# Aurora home screen for InvisiProxy-Legacy
+# Aurora home screen for InvisiProxy LTS v8
 
-What changed (everything else is stock InvisiProxy-Legacy, AGPL-3.0):
-- `views/index.html` is the new main screen: tab sidebar, the "Aurora" name in an aurora-borealis gradient, clock, weather chip, search bar with string lights, shortcut tiles (+ add your own), starfield and snow.
-- The "Overview" section of the old home page is removed. The original page is saved as `backup/index.original.html`.
-- Search and tiles use InvisiProxy's own scripts (`common.js`, `register-sw.js`, Scramjet), so they launch sites exactly like the old Scramjet page. The sidebar links to the existing pages (Web Proxies, Apps, YouTube, FAQ, Docs, Credits). Settings opens the existing proxy settings in a drawer.
+This is stock InvisiProxy LTS 8.4.2 (AGPL-3.0, https://github.com/InvisiProxy/InvisiProxyLTS)
+with the Aurora home screen added. Everything Aurora lives in four places:
+
+- `src/client/pages/AuroraHome.tsx`: the page (sidebar, search bar, tiles, settings hooks).
+- `views/assets/css/aurora.css`: the look, scoped to `#au-root`.
+- `views/assets/js/aurora.js`: clock, weather chip, shortcut tiles, string lights, starfield and snow.
+- `src/client/pages.ts`: Aurora is now the page at `/`. The stock overview page moved to `/overview`.
+
+Other changes from stock:
+- `.dockerignore` no longer excludes `vendor/`. The Scramjet v3 build is in there and the site build needs it.
+
+What carried over from the old Aurora:
+- Search and tiles launch sites through InvisiProxy's own `common.js`, exactly like the Browse page.
+- "Settings" opens InvisiProxy's full settings modal. "Connection" opens a drawer with the quick proxy settings (transport, proxy version, region, Wisp server). "Mirrors" opens the mirror-link dispenser.
+- The sidebar links to Browse, Apps, Overview, FAQ, Docs and Credits. The old YouTube preset page no longer exists in v8.
+- The weather chip calls ipwho.is and open-meteo.com from the visitor's browser. Set `SHOW_WEATHER = false` at the top of `views/assets/js/aurora.js` to turn it off.
+- To remove the Santa hat, delete the `<svg class="au-hat">` block in `AuroraHome.tsx`.
 
 Run it:
-1. `pnpm install` (Node 20+)
-2. `pnpm start` (or `pnpm run build` then `pnpm run manual-start`)
-3. Open the address the server prints in the terminal
-To host it on Fly, the repo's Dockerfile works: `fly launch` then `fly deploy`.
+1. `pnpm install` (Node 26, see `engines` in package.json)
+2. `pnpm start`
 
-Notes:
-- It cannot be a single .html file: the proxy needs InvisiProxy's server, service workers and Wisp.
-- The weather chip calls ipwho.is and open-meteo.com from the visitor's browser. Set `SHOW_WEATHER = false` at the top of the script in `views/index.html` to turn it off.
-- Tile icons come from icons.duckduckgo.com and fall back to a letter.
-- To remove the Santa hat, delete the `<svg class="au-hat">` block.
-
-## Deploying on Fly (trimmed package)
-This folder has only the files needed to run. The Dockerfile uses `pnpm install --frozen-lockfile` (no `pnpm update`), skips the Playwright browser download that broke npm installs, and runs the build with `node run-command.mjs build`. Give the machine at least 1 GB of memory for the install: `fly scale memory 1024`.
+Deploy on Fly: `fly launch` (keep the Dockerfile, internal port 8080), `fly scale memory 1024`, `fly deploy`.
+The Dockerfile uses `node:26-alpine` and downloads the finalwisp Wisp server (x86_64 only).
