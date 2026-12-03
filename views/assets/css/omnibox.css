@@ -1,0 +1,41 @@
+:host {
+	display: contents;
+}
+
+input {
+	position: relative;
+	z-index: 1;
+	box-sizing: border-box;
+	width: 100%;
+	padding: 9px 42px 9px 40px;
+	border-radius: 999px;
+	border: 1px solid rgba(255, 255, 255, 0.09);
+	background: #040a08;
+	color: #e9ecef;
+	font-family: "Rethink Sans", "Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
+	font-size: 15px;
+}
+
+input:focus {
+	outline: none;
+	border-color: rgba(74, 222, 128, 0.55);
+	box-shadow: 0 0 0 3px rgba(74, 222, 128, 0.12);
+}
+
+@keyframes glowshadow {
+	0%,
+	100% {
+		box-shadow: 0 0 8px 2px var(--glowshadow1, var(--nord0));
+	}
+
+	50% {
+		box-shadow: 0 0 8px 2px var(--glowshadow2, var(--nord1));
+	}
+}
+
+@media (max-width: 800px) {
+	input {
+		padding: 7px 38px 7px 36px;
+		font-size: 16px;
+	}
+}
