@@ -1,0 +1,497 @@
+/* Aurora themes, accents and the sidebar Settings window.
+   Loaded after aurora.css / aurora-frame.css / aurora-games.css / aurora-extensions.css.
+
+   How it works
+   - html[data-au-theme="<id>"] picks a palette (the variables below). Aurora is the default.
+   - An accent (Settings > Appearance > Accent) sets html[data-au-accent] and --au-accent.
+     It recolors buttons and highlights ON TOP of the current theme.
+   - Picking a theme removes the accent, so the theme shows its own exact colors.
+   Logic: views/assets/js/aurora-theme.js */
+
+/* ---------- palettes ---------- */
+:root,
+html[data-au-theme="aurora"] {
+  --au-bg0: #050d0b;
+  --au-bg1: #08171a;
+  --au-bg2: #0d2b24;
+  --au-side-a: #0d1c17;
+  --au-side-b: #09110e;
+  --au-omni: #08130f;
+  --au-surface: rgba(9, 28, 24, 0.72);
+  --au-surface-hi: rgba(20, 60, 50, 0.7);
+  --au-input: rgba(5, 16, 14, 0.78);
+  --au-overlay: rgba(6, 20, 17, 0.96);
+  --au-drawer: rgba(5, 18, 15, 0.97);
+  --au-line: rgba(160, 255, 220, 0.12);
+  --au-line-hi: rgba(160, 255, 220, 0.3);
+  --au-text: #e6fff6;
+  --au-muted: #8fb5a8;
+  --au-hover: rgba(255, 255, 255, 0.07);
+  --au-accent: #4ade80;
+  --au-accent-ink: #06251a;
+  --au-ra: #22c55e; --au-rb: #2dd4bf; --au-rc: #38bdf8;
+  --au-rd: #818cf8; --au-re: #c084fc; --au-rf: #f472b6;
+  --au-go: linear-gradient(135deg, #14b8a6, #6366f1 60%, #c026d3);
+  --au-go-ink: #fff;
+  color-scheme: dark;
+}
+html[data-au-theme="midnight"] {
+  --au-bg0: #040814; --au-bg1: #070f24; --au-bg2: #0e1c42;
+  --au-side-a: #0a1228; --au-side-b: #070c1c; --au-omni: #060b1a;
+  --au-surface: rgba(10, 20, 50, 0.7); --au-surface-hi: rgba(30, 50, 110, 0.6);
+  --au-input: rgba(5, 10, 28, 0.8); --au-overlay: rgba(6, 12, 32, 0.96); --au-drawer: rgba(6, 11, 28, 0.97);
+  --au-line: rgba(150, 180, 255, 0.14); --au-line-hi: rgba(150, 180, 255, 0.34);
+  --au-text: #e6eeff; --au-muted: #8fa3c9;
+  --au-accent: #60a5fa; --au-accent-ink: #061a38;
+  --au-ra: #3b82f6; --au-rb: #6366f1; --au-rc: #22d3ee; --au-rd: #818cf8; --au-re: #a78bfa; --au-rf: #38bdf8;
+  --au-go: linear-gradient(135deg, #3b82f6, #6366f1 70%);
+}
+html[data-au-theme="darker"] {
+  --au-bg0: #000000; --au-bg1: #050507; --au-bg2: #121018;
+  --au-side-a: #08080a; --au-side-b: #040405; --au-omni: #050506;
+  --au-surface: rgba(18, 16, 22, 0.78); --au-surface-hi: rgba(40, 34, 48, 0.8);
+  --au-input: rgba(10, 9, 12, 0.85); --au-overlay: rgba(10, 9, 12, 0.97); --au-drawer: rgba(6, 6, 8, 0.98);
+  --au-line: rgba(255, 255, 255, 0.09); --au-line-hi: rgba(255, 255, 255, 0.24);
+  --au-text: #f1eef5; --au-muted: #9a94a6;
+  --au-accent: #f472b6; --au-accent-ink: #3a0720;
+  --au-ra: #f472b6; --au-rb: #e879f9; --au-rc: #c084fc; --au-rd: #a78bfa; --au-re: #fb7185; --au-rf: #f472b6;
+  --au-go: linear-gradient(135deg, #f472b6, #c026d3);
+}
+html[data-au-theme="forest"] {
+  --au-bg0: #040a05; --au-bg1: #08140a; --au-bg2: #14281a;
+  --au-side-a: #0b170d; --au-side-b: #070f09; --au-omni: #07110a;
+  --au-surface: rgba(14, 32, 18, 0.74); --au-surface-hi: rgba(30, 62, 36, 0.7);
+  --au-input: rgba(6, 15, 8, 0.8); --au-overlay: rgba(8, 20, 11, 0.96); --au-drawer: rgba(6, 16, 9, 0.97);
+  --au-line: rgba(170, 240, 150, 0.13); --au-line-hi: rgba(170, 240, 150, 0.32);
+  --au-text: #e8f5e0; --au-muted: #93b08a;
+  --au-accent: #a3e635; --au-accent-ink: #1a2c04;
+  --au-ra: #65a30d; --au-rb: #84cc16; --au-rc: #22c55e; --au-rd: #a3e635; --au-re: #4ade80; --au-rf: #bef264;
+  --au-go: linear-gradient(135deg, #84cc16, #22c55e);
+}
+html[data-au-theme="sunset"] {
+  --au-bg0: #0e0606; --au-bg1: #1a0b0b; --au-bg2: #3a1710;
+  --au-side-a: #1a0c0b; --au-side-b: #110707; --au-omni: #130808;
+  --au-surface: rgba(40, 18, 14, 0.72); --au-surface-hi: rgba(80, 36, 24, 0.7);
+  --au-input: rgba(20, 8, 7, 0.82); --au-overlay: rgba(24, 10, 8, 0.96); --au-drawer: rgba(18, 8, 7, 0.97);
+  --au-line: rgba(255, 190, 150, 0.14); --au-line-hi: rgba(255, 190, 150, 0.34);
+  --au-text: #fff1e6; --au-muted: #c4998a;
+  --au-accent: #fb923c; --au-accent-ink: #2e1204;
+  --au-ra: #f97316; --au-rb: #fb7185; --au-rc: #fbbf24; --au-rd: #f43f5e; --au-re: #c084fc; --au-rf: #f472b6;
+  --au-go: linear-gradient(135deg, #f97316, #f43f5e 70%, #c026d3);
+}
+html[data-au-theme="nord"] {
+  --au-bg0: #1d232a; --au-bg1: #232a33; --au-bg2: #2e3a48;
+  --au-side-a: #2b323d; --au-side-b: #242a33; --au-omni: #272e38;
+  --au-surface: rgba(59, 66, 82, 0.62); --au-surface-hi: rgba(76, 86, 106, 0.7);
+  --au-input: rgba(36, 42, 51, 0.85); --au-overlay: rgba(36, 42, 51, 0.97); --au-drawer: rgba(34, 40, 48, 0.98);
+  --au-line: rgba(216, 222, 233, 0.14); --au-line-hi: rgba(136, 192, 208, 0.45);
+  --au-text: #eceff4; --au-muted: #9aa5b8;
+  --au-accent: #88c0d0; --au-accent-ink: #14242b;
+  --au-ra: #88c0d0; --au-rb: #81a1c1; --au-rc: #8fbcbb; --au-rd: #5e81ac; --au-re: #b48ead; --au-rf: #bf616a;
+  --au-go: linear-gradient(135deg, #88c0d0, #5e81ac);
+}
+html[data-au-theme="mono"] {
+  --au-bg0: #070707; --au-bg1: #0e0e0e; --au-bg2: #1c1c1c;
+  --au-side-a: #111111; --au-side-b: #0a0a0a; --au-omni: #0b0b0b;
+  --au-surface: rgba(24, 24, 24, 0.8); --au-surface-hi: rgba(48, 48, 48, 0.8);
+  --au-input: rgba(10, 10, 10, 0.85); --au-overlay: rgba(12, 12, 12, 0.97); --au-drawer: rgba(8, 8, 8, 0.98);
+  --au-line: rgba(255, 255, 255, 0.11); --au-line-hi: rgba(255, 255, 255, 0.32);
+  --au-text: #f5f5f5; --au-muted: #a3a3a3;
+  --au-accent: #e5e5e5; --au-accent-ink: #111111;
+  --au-ra: #e5e5e5; --au-rb: #a3a3a3; --au-rc: #d4d4d4; --au-rd: #737373; --au-re: #f5f5f5; --au-rf: #a3a3a3;
+  --au-go: linear-gradient(135deg, #f5f5f5, #a3a3a3);
+  --au-go-ink: #111;
+}
+html[data-au-theme="light"] {
+  --au-bg0: #e9eef3; --au-bg1: #f1f5f9; --au-bg2: #ffffff;
+  --au-side-a: #ffffff; --au-side-b: #f1f5f9; --au-omni: #ffffff;
+  --au-surface: rgba(255, 255, 255, 0.85); --au-surface-hi: rgba(226, 238, 246, 0.95);
+  --au-input: rgba(255, 255, 255, 0.95); --au-overlay: rgba(255, 255, 255, 0.99); --au-drawer: rgba(250, 252, 254, 0.99);
+  --au-line: rgba(20, 40, 60, 0.13); --au-line-hi: rgba(20, 40, 60, 0.32);
+  --au-text: #17212c; --au-muted: #5b6776; --au-hover: rgba(20, 40, 60, 0.07);
+  --au-accent: #0d9488; --au-accent-ink: #ffffff;
+  --au-ra: #14b8a6; --au-rb: #38bdf8; --au-rc: #818cf8; --au-rd: #a78bfa; --au-re: #f472b6; --au-rf: #fb923c;
+  --au-go: linear-gradient(135deg, #0d9488, #2563eb);
+  color-scheme: light;
+}
+/* Christmas family */
+html[data-au-theme="christmas"] {
+  --au-bg0: #060d07; --au-bg1: #0c1a0e; --au-bg2: #1f3a22;
+  --au-side-a: #0f1f12; --au-side-b: #09140b; --au-omni: #0a150c;
+  --au-surface: rgba(16, 38, 20, 0.74); --au-surface-hi: rgba(36, 70, 40, 0.72);
+  --au-input: rgba(6, 16, 8, 0.82); --au-overlay: rgba(8, 20, 10, 0.97); --au-drawer: rgba(7, 17, 9, 0.98);
+  --au-line: rgba(255, 120, 120, 0.2); --au-line-hi: rgba(255, 110, 110, 0.5);
+  --au-text: #fff6f1; --au-muted: #b6ccb4;
+  --au-accent: #e11d48; --au-accent-ink: #ffffff;
+  --au-ra: #16a34a; --au-rb: #dc2626; --au-rc: #fbbf24; --au-rd: #16a34a; --au-re: #ef4444; --au-rf: #fde68a;
+  --au-go: linear-gradient(135deg, #dc2626, #16a34a);
+  --au-go-ink: #fff;
+}
+html[data-au-theme="candycane"] {
+  --au-bg0: #12060a; --au-bg1: #200a12; --au-bg2: #461224;
+  --au-side-a: #240c15; --au-side-b: #170810; --au-omni: #19080f;
+  --au-surface: rgba(56, 16, 30, 0.72); --au-surface-hi: rgba(100, 28, 52, 0.7);
+  --au-input: rgba(26, 8, 14, 0.84); --au-overlay: rgba(30, 9, 16, 0.97); --au-drawer: rgba(22, 7, 12, 0.98);
+  --au-line: rgba(255, 200, 210, 0.18); --au-line-hi: rgba(255, 200, 210, 0.48);
+  --au-text: #fff0f3; --au-muted: #d49aa8;
+  --au-accent: #fb3f62; --au-accent-ink: #ffffff;
+  --au-ra: #fb3f62; --au-rb: #ffffff; --au-rc: #fb3f62; --au-rd: #fecdd3; --au-re: #fb3f62; --au-rf: #ffffff;
+  --au-go: repeating-linear-gradient(135deg, #fb3f62 0 8px, #ffffff 8px 16px);
+  --au-go-ink: #111;
+}
+html[data-au-theme="winter"] {
+  --au-bg0: #050e18; --au-bg1: #0a1a2e; --au-bg2: #17375a;
+  --au-side-a: #0c1d33; --au-side-b: #08121f; --au-omni: #09151f;
+  --au-surface: rgba(14, 36, 62, 0.72); --au-surface-hi: rgba(32, 72, 112, 0.66);
+  --au-input: rgba(6, 18, 32, 0.84); --au-overlay: rgba(8, 20, 36, 0.97); --au-drawer: rgba(7, 17, 30, 0.98);
+  --au-line: rgba(186, 230, 253, 0.16); --au-line-hi: rgba(186, 230, 253, 0.42);
+  --au-text: #eaf6ff; --au-muted: #8fb2cc;
+  --au-accent: #bae6fd; --au-accent-ink: #06263d;
+  --au-ra: #bae6fd; --au-rb: #7dd3fc; --au-rc: #e0f2fe; --au-rd: #93c5fd; --au-re: #c4b5fd; --au-rf: #a5f3fc;
+  --au-go: linear-gradient(135deg, #7dd3fc, #93c5fd);
+  --au-go-ink: #06263d;
+}
+html[data-au-theme="mistletoe"] {
+  --au-bg0: #050e08; --au-bg1: #0a1c10; --au-bg2: #173522;
+  --au-side-a: #0d2014; --au-side-b: #08150c; --au-omni: #09160d;
+  --au-surface: rgba(14, 40, 24, 0.74); --au-surface-hi: rgba(30, 74, 46, 0.7);
+  --au-input: rgba(6, 18, 10, 0.84); --au-overlay: rgba(8, 22, 13, 0.97); --au-drawer: rgba(6, 17, 10, 0.98);
+  --au-line: rgba(250, 220, 120, 0.18); --au-line-hi: rgba(250, 220, 120, 0.46);
+  --au-text: #f1f8ec; --au-muted: #9fbf9c;
+  --au-accent: #facc15; --au-accent-ink: #2b2204;
+  --au-ra: #22c55e; --au-rb: #facc15; --au-rc: #16a34a; --au-rd: #fde68a; --au-re: #4ade80; --au-rf: #fef9c3;
+  --au-go: linear-gradient(135deg, #22c55e, #facc15);
+  --au-go-ink: #052e16;
+}
+
+/* ---------- accent on top of a theme ---------- */
+html[data-au-accent] {
+  --au-go: var(--au-accent);
+  --au-go-ink: var(--au-accent-ink);
+  --au-ra: var(--au-accent);
+  --au-rb: color-mix(in srgb, var(--au-accent) 75%, #fff);
+  --au-rc: color-mix(in srgb, var(--au-accent) 55%, #fff);
+  --au-rd: var(--au-accent);
+  --au-re: color-mix(in srgb, var(--au-accent) 75%, #fff);
+  --au-rf: color-mix(in srgb, var(--au-accent) 55%, #fff);
+}
+:root {
+  --au-pill: color-mix(in srgb, var(--au-accent) 38%, #fff);
+  --au-pill-ink: color-mix(in srgb, var(--au-accent) 12%, #000);
+  --au-soft: color-mix(in srgb, var(--au-accent) 16%, transparent);
+  --au-grad: linear-gradient(90deg, var(--au-ra), var(--au-rb), var(--au-rc), var(--au-rd), var(--au-re), var(--au-rf), var(--au-ra));
+}
+html[data-au-theme="light"] { --au-pill: color-mix(in srgb, var(--au-accent) 22%, #fff); }
+html[data-au-theme="light"] { --au-pill-ink: color-mix(in srgb, var(--au-accent) 70%, #000); }
+
+/* ---------- Aurora pages pick the palette up ---------- */
+#au-home, #au-drawer {
+  --panel: var(--au-surface);
+  --line: var(--au-line);
+  --text: var(--au-text);
+  --muted: var(--au-muted);
+  --mint: var(--au-pill);
+  --grad: var(--au-grad);
+}
+#au-home { background: radial-gradient(120% 90% at 50% 0%, var(--au-bg2) 0%, var(--au-bg1) 45%, var(--au-bg0) 100%); }
+.au-aurora i:nth-child(1) { background: linear-gradient(90deg, transparent, var(--au-ra) 22%, var(--au-rb) 48%, var(--au-rc) 70%, transparent); }
+.au-aurora i:nth-child(2) { background: linear-gradient(90deg, transparent 5%, var(--au-rd) 30%, var(--au-re) 55%, var(--au-rf) 80%, transparent); }
+.au-aurora i:nth-child(3) { background: linear-gradient(90deg, transparent 10%, var(--au-rb) 35%, var(--au-rc) 60%, transparent 90%); }
+html[data-au-theme="light"] .au-aurora i { opacity: 0.22; }
+.au-name { filter: drop-shadow(0 0 18px color-mix(in srgb, var(--au-rb) 35%, transparent)); }
+.au-bar { background: var(--au-input); border-color: var(--au-line); }
+.au-bar:focus-within { border-color: var(--au-line-hi); box-shadow: 0 8px 36px color-mix(in srgb, var(--au-accent) 22%, transparent); }
+.au-bar select.search-engine-list { background: var(--au-hover); color: var(--au-muted); }
+#au-search-input::placeholder { color: var(--au-muted); }
+button.au-go { background: var(--au-go); color: var(--au-go-ink); box-shadow: 0 4px 16px color-mix(in srgb, var(--au-accent) 35%, transparent); }
+button.au-go svg { stroke: var(--au-go-ink); }
+#au-home .au-ac, .au-ac { background: var(--au-overlay); border-color: var(--au-line); }
+#au-home .au-ac li:hover { background: var(--au-hover); }
+.au-weather { background: var(--au-hover); }
+.au-tile { background: var(--au-surface); border-color: var(--au-line); }
+.au-tile:hover { background: var(--au-surface-hi); border-color: var(--au-line-hi); }
+.au-tile .au-fb { background: var(--au-go); color: var(--au-go-ink); }
+#au-drawer { background: var(--au-drawer); }
+
+/* tab panel + bar */
+#au-tabs { background: linear-gradient(180deg, var(--au-side-a) 0%, var(--au-side-b) 100%); color: var(--au-text); border-right-color: var(--au-line); }
+.au-tabs-nav button, .au-tabs-link, .au-tabs-link i, .au-sc-add, #au-tabs .tab-chip { color: var(--au-muted); }
+.au-tabs-link, #au-tabs .tab-chip { color: var(--au-text); }
+#au-tabs #new-tab { border-color: var(--au-line); }
+#au-tabs #new-tab:hover { border-color: var(--au-line-hi); }
+#au-tabs .tab-chip:hover { background: var(--au-hover); }
+#au-tabs .tab-chip.tab-chip-active,
+#au-tabs .au-tabs-link.au-active { background: var(--au-pill); color: var(--au-pill-ink); }
+#au-tabs .au-tabs-link.au-active i { color: var(--au-pill-ink); }
+#au-tabs.au-home-mode .tab-chip.tab-chip-active { background: none; color: var(--au-text); }
+#au-tabs :is(button, a):focus-visible { outline-color: var(--au-accent); }
+.omnibar { background: var(--au-omni); border-bottom-color: var(--au-line); }
+.omnibar > .dropdown-parent > button { color: var(--au-muted); }
+.omnibar > #au-panel-toggle.au-on { background: var(--au-soft); color: var(--au-accent); }
+#au-tabs-fab, #au-split-hint { background: var(--au-overlay); color: var(--au-text); }
+#tab-frames.au-split-on { background: var(--au-omni); }
+.au-audio.au-playing { border-color: var(--au-line-hi); color: var(--au-text); }
+.au-lock.au-secure { color: #22c55e; }
+html[data-au-theme="light"] .omnibar { box-shadow: 0 1px 0 var(--au-line); }
+
+/* games + extensions pages */
+#au-games, #au-ext { background: var(--au-bg0); color: var(--au-text); }
+.ag-chip, .ag-select, .ag-search { background: var(--au-surface); color: var(--au-muted); border-color: var(--au-line); }
+.ag-chip.ag-on { background: var(--au-pill); color: var(--au-pill-ink); border-color: var(--au-pill); }
+.ag-fb { color: var(--au-accent); }
+.ag-status { color: var(--au-muted); }
+.ae-badge { background: var(--au-soft); color: var(--au-accent); }
+.ae-sub, .ae-desc, .ae-rate, .ae-count, .ae-empty { color: var(--au-muted); }
+.ae-btn { background: var(--au-surface); color: var(--au-text); border-color: var(--au-line); }
+.ae-btn:hover { background: var(--au-surface-hi); }
+.ae-card { background: var(--au-surface); border-color: var(--au-line); }
+.ae-ico { background: var(--au-surface-hi); color: var(--au-muted); }
+.ae-pill { background: var(--au-soft); color: var(--au-accent); }
+.ae-pill.ae-off { background: var(--au-hover); color: var(--au-muted); }
+#au-tabs .au-dock button.au-dock-ext.au-active { background: var(--au-soft); color: var(--au-accent); }
+.au-ext-popup { background: var(--au-overlay); border-color: var(--au-line); }
+
+/* =====================================================================
+   Settings window: sidebar on the left, one section at a time on the right
+   ===================================================================== */
+.omnibar .dropdown-settings { background: color-mix(in srgb, var(--au-bg0) 55%, transparent); }
+.settings-content.au-set {
+  --set-pad: 26px;
+  position: relative;
+  display: grid;
+  grid-template-columns: 224px minmax(0, 1fr);
+  gap: 0;
+  padding: 0;
+  overflow: hidden;
+  width: min(1040px, calc(100vw - 24px));
+  height: min(740px, calc(100dvh - 24px));
+  max-height: none;
+  margin: 12px auto;
+  border-radius: 20px;
+  background: linear-gradient(160deg, var(--au-bg2) -40%, var(--au-bg1) 40%, var(--au-bg0) 120%);
+  border: 1px solid var(--au-line);
+  color: var(--au-text);
+  font-family: "Rethink Sans", "Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
+  box-shadow: 0 30px 90px rgba(0, 0, 0, 0.5);
+}
+.au-set * { box-sizing: border-box; }
+.au-set-side {
+  display: flex; flex-direction: column; gap: 12px; min-height: 0;
+  padding: 24px 14px 16px 18px;
+  border-right: 1px solid var(--au-line);
+  background: color-mix(in srgb, var(--au-bg0) 35%, transparent);
+}
+.au-set-title { margin: 0 0 2px 6px; font-size: 26px; font-weight: 800; letter-spacing: -0.02em; color: var(--au-text); }
+.au-set-search {
+  width: 100%; height: 38px; padding: 0 12px 0 34px; border-radius: 11px; font: inherit; font-size: 13px;
+  color: var(--au-text); background: var(--au-input) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238a9aa0' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.5-3.5'/%3E%3C/svg%3E") no-repeat 11px 50% / 15px;
+  border: 1px solid var(--au-line); outline: none; margin: 0;
+}
+.au-set-search:focus { border-color: var(--au-accent); }
+.au-set-search::placeholder { color: var(--au-muted); }
+.au-set-nav { display: flex; flex-direction: column; gap: 2px; overflow-y: auto; min-height: 0; }
+.au-set-nav button {
+  display: flex; align-items: center; gap: 11px; width: 100%; padding: 10px 12px; border: 0; border-radius: 11px;
+  background: none; color: var(--au-muted); font: inherit; font-size: 14px; font-weight: 600; text-align: left; cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+.au-set-nav button i { width: 16px; text-align: center; font-size: 13px; opacity: 0.9; }
+.au-set-nav button:hover { background: var(--au-hover); color: var(--au-text); }
+.au-set-nav button.is-active { background: var(--au-soft); color: var(--au-accent); }
+.au-set-nav button:focus-visible { outline: 2px solid var(--au-accent); outline-offset: -2px; }
+.au-set-nav button[hidden] { display: none; }
+
+.au-set-main { position: relative; min-width: 0; min-height: 0; overflow-y: auto; padding: var(--set-pad) var(--set-pad) 32px; scrollbar-width: thin; }
+.au-set .close-settings-btn {
+  position: absolute; top: 16px; right: 18px; z-index: 3; margin: 0;
+  width: 38px; height: 38px; border-radius: 11px; border: 1px solid var(--au-line); cursor: pointer;
+  background: var(--au-input); color: var(--au-text); font: inherit; font-size: 24px; line-height: 1;
+}
+.au-set .close-settings-btn:hover { color: var(--au-accent); border-color: var(--au-accent); transform: none; }
+.au-pane { display: none; max-width: 720px; }
+.au-pane.is-active { display: block; animation: au-pane-in 0.22s ease-out; }
+/* if the Settings script has not started (yet), still show the first section instead of an empty window */
+.au-set:not(.au-ready) .au-pane[data-pane="appearance"] { display: block; }
+.au-set.is-searching .au-pane { display: block; animation: none; }
+@keyframes au-pane-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+.au-pane-title { margin: 0 0 16px; font-size: 22px; font-weight: 800; letter-spacing: -0.01em; }
+.au-set.is-searching .au-pane-title { font-size: 13px; text-transform: none; letter-spacing: 0.01em; color: var(--au-muted); margin: 18px 0 8px; }
+.au-set.is-searching .au-pane.is-empty { display: none; }
+.au-set-empty { display: none; color: var(--au-muted); padding: 30px 0; text-align: center; }
+.au-set.is-searching.has-none .au-set-empty { display: block; }
+
+/* cards inside the window */
+.au-set .settings-card, .au-set .au-card {
+  padding: 16px 18px; border-radius: 16px; gap: 12px; margin: 0 0 14px;
+  background: var(--au-surface); border: 1px solid var(--au-line); color: var(--au-text);
+}
+.au-set .settings-card.is-hidden { display: none; }
+.au-set .cseltitle { margin: 0; font-size: 15px; font-weight: 700; text-transform: none; letter-spacing: 0.01em; color: var(--au-text); }
+.au-set .setting-description { color: var(--au-muted); font-size: 12.5px; line-height: 1.45; }
+.au-set .setting-label { color: var(--au-text); font-weight: 600; font-size: 14px; }
+.au-set .setting-field > label { color: var(--au-text); }
+.au-set .setting-row + .setting-row { border-top-color: var(--au-line); }
+.au-set select, .au-set input[type="text"] {
+  background: var(--au-input); color: var(--au-text); border: 1px solid var(--au-line); border-radius: 10px;
+}
+.au-set select option { color: #111; background: #fff; }
+.au-set select:focus, .au-set input[type="text"]:focus { border-color: var(--au-accent); outline: none; box-shadow: 0 0 0 3px var(--au-soft); }
+.au-set input:is([type="submit"], [type="button"]) {
+  background: var(--au-accent); color: var(--au-accent-ink); border: 0; border-radius: 10px; font-weight: 700; cursor: pointer;
+}
+.au-set input:is([type="submit"], [type="button"]):hover { filter: brightness(1.08); }
+.au-set .switch { background: var(--au-hover); border: 1px solid var(--au-line); }
+.au-set .switch::after { background: var(--au-muted); }
+.au-set .switch:checked { background: var(--au-accent); border-color: var(--au-accent); }
+.au-set .switch:checked::after { background: var(--au-accent-ink); }
+.au-set .settings-help-link, .au-set a { color: var(--au-accent); }
+.au-set .settings-collapse { padding: 0; }
+.au-set .settings-collapse-header { padding: 16px 18px; }
+.au-set .settings-collapse-body { padding: 0 18px 16px; }
+.au-set .fingerprint-view, .au-set .fingerprint-preset { color: var(--au-text); }
+.au-set .fingerprint-view.is-active, .au-set input.fingerprint-preset.is-selected { background: var(--au-accent); color: var(--au-accent-ink); }
+
+/* Appearance: accents and themes */
+.au-sub-h { margin: 0 0 4px; font-size: 15px; font-weight: 700; text-transform: none; letter-spacing: 0.01em; }
+.au-sub-p { margin: 0 0 12px; color: var(--au-muted); font-size: 12.5px; line-height: 1.45; }
+.au-accents { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.au-set .au-accent {
+  position: relative; height: 38px; padding: 0 6px; border: 2px solid transparent; border-radius: 11px; cursor: pointer;
+  font: inherit; font-size: 12.5px; font-weight: 700; color: var(--chip-ink, #111); background: var(--chip);
+  transition: transform 0.12s, box-shadow 0.15s;
+}
+.au-set .au-accent:hover { transform: translateY(-1px); }
+.au-set .au-accent.is-on { box-shadow: 0 0 0 2px var(--au-bg1), 0 0 0 4px var(--chip); }
+.au-set .au-accent.is-on::before { content: "\2713\00a0"; }
+.au-themes { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.au-set .au-theme {
+  display: flex; flex-direction: column; align-items: flex-start; gap: 9px; padding: 12px 12px 11px; min-width: 0;
+  border-radius: 13px; border: 1px solid var(--au-line); background: var(--au-hover); color: var(--au-text);
+  font: inherit; font-size: 12.5px; font-weight: 600; cursor: pointer; text-align: left; position: relative;
+  transition: border-color 0.15s, background 0.15s, transform 0.12s;
+}
+.au-set .au-theme:hover { transform: translateY(-1px); border-color: var(--au-line-hi); }
+.au-set .au-theme .au-sw {
+  width: 26px; height: 26px; border-radius: 8px; background: var(--sw); display: block;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.15), 0 0 0 3px var(--sw-bg, transparent);
+}
+.au-set .au-theme.is-on { border-color: var(--au-accent); background: var(--au-soft); }
+.au-set .au-theme.is-on::after { content: "\2713"; position: absolute; top: 8px; right: 10px; font-size: 12px; color: var(--au-accent); }
+.au-set .au-theme-xmas { border-color: transparent; }
+.au-reset {
+  margin-top: 12px; background: none; border: 1px solid var(--au-line); border-radius: 10px; color: var(--au-muted);
+  font: inherit; font-size: 12.5px; padding: 7px 12px; cursor: pointer;
+}
+.au-reset:hover { color: var(--au-text); border-color: var(--au-line-hi); }
+.au-about-links { display: flex; flex-direction: column; gap: 4px; }
+.au-about-links a { padding: 8px 0; text-decoration: none; font-weight: 600; font-size: 14px; border-bottom: 1px solid var(--au-line); }
+
+@media (max-width: 760px) {
+  .settings-content.au-set {
+    grid-template-columns: 1fr; grid-template-rows: auto minmax(0, 1fr);
+    width: calc(100vw - 16px); height: calc(100dvh - 16px); margin: 8px auto; --set-pad: 16px;
+  }
+  .au-set-side { padding: 14px 12px 8px; border-right: 0; border-bottom: 1px solid var(--au-line); gap: 8px; }
+  .au-set-title { font-size: 20px; margin: 0; }
+  .au-set-nav { flex-direction: row; overflow-x: auto; overflow-y: hidden; gap: 4px; padding-bottom: 4px; }
+  .au-set-nav button { width: auto; flex: none; padding: 8px 12px; }
+  .au-accents, .au-themes { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .au-set .close-settings-btn { top: 10px; right: 10px; }
+  .au-set-main { padding-top: 14px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .au-pane.is-active { animation: none; }
+}
+.au-set .is-hidden { display: none !important; }
+.au-set [data-search] > .settings-card { margin-bottom: 0; }
+/* beat the older #csel input rules */
+#csel .au-set-search { border: 1px solid var(--au-line); background-color: var(--au-input); color: var(--au-text); border-radius: 11px; box-shadow: none; }
+#csel .au-set-search:focus { border-color: var(--au-accent); box-shadow: 0 0 0 3px var(--au-soft); }
+.au-set-nav button.is-active { color: color-mix(in srgb, var(--au-accent) 70%, var(--au-text)); }
+/* phone fixes: stop the older mobile #csel sizing rules from shrinking controls */
+.au-set-side { min-width: 0; }
+#csel .au-set-search { padding: 0 12px 0 34px; margin: 0; width: 100%; font-size: 13px; }
+@media (max-width: 760px) {
+  .settings-content.au-set { grid-template-columns: minmax(0, 1fr); }
+  #csel .au-set select, #csel .au-set .setting-field select { width: 100%; margin: 0; padding: 9px 10px; font-size: 14px; }
+  #csel .au-set .cloakform input:not([type="checkbox"]) { margin: 0; padding: 9px 10px; font-size: 14px; }
+}
+/* the older "#csel input / #csel select" rules (red border, nord colors) outrank the rules above, so repeat them with #csel */
+#csel .au-set select,
+#csel .au-set input[type="text"] { background-color: var(--au-input); color: var(--au-text); border: 1px solid var(--au-line); border-radius: 10px; }
+#csel .au-set select:focus,
+#csel .au-set input[type="text"]:focus { border-color: var(--au-accent); box-shadow: 0 0 0 3px var(--au-soft); }
+#csel .au-set input:is([type="submit"], [type="button"]) { background-color: var(--au-accent); color: var(--au-accent-ink); border: 0; border-radius: 10px; }
+#csel .au-set input:is([type="submit"], [type="button"]):hover { background-color: var(--au-accent); transform: none; filter: brightness(1.08); }
+#csel .au-set input:is([type="submit"], [type="button"]):active { background-color: var(--au-accent); }
+#csel .au-set .au-set-search { border: 1px solid var(--au-line); }
+#csel .au-set .au-set-search:focus { border-color: var(--au-accent); }
+
+/* ---------- line icons (inline SVG) ---------- */
+:root { --au-icon: #ffffff; }
+html[data-au-theme="light"] { --au-icon: #17212c; }
+.au-svg { width: 1em; height: 1em; flex: none; display: block; }
+/* tab panel button grid: white icons */
+#au-tabs .au-dock button { color: var(--au-icon); font-size: 22px; }
+#au-tabs .au-dock button .au-svg { width: 22px; height: 22px; stroke-width: 1.9; }
+#au-tabs .au-dock button:hover { background: var(--au-hover); color: var(--au-icon); }
+#au-tabs .au-dock button.au-active { background: var(--au-pill); color: var(--au-pill-ink); }
+#au-tabs .au-dock button.au-dock-ext.au-active { background: var(--au-pill); color: var(--au-pill-ink); }
+/* settings sidebar icons */
+.au-set-nav button .au-svg { width: 17px; height: 17px; stroke-width: 2; }
+.au-set-nav button { color: var(--au-icon); opacity: 0.78; }
+.au-set-nav button:hover, .au-set-nav button.is-active { opacity: 1; }
+.au-set-nav button.is-active { color: color-mix(in srgb, var(--au-accent) 70%, var(--au-icon)); }
+
+/* =====================================================================
+   Icon tint (Settings > Appearance > Icon tint)
+   html[data-au-tint="duo"|"flat"] runs favicons through the SVG filters that
+   aurora-theme.js builds from the current accent (#au-tint-svg).
+   duo  = detail kept, recolored from a dark shade to a light tint of the accent
+   flat = a one-color silhouette in the accent, like Android themed icons
+   ===================================================================== */
+html[data-au-tint="duo"] :is(#au-tabs .tab-chip-open img, .au-tile img, .au-sc img, .au-audio-ico img, .omnibar .tab-chip img) { filter: url(#au-tint-duo); }
+html[data-au-tint="flat"] :is(#au-tabs .tab-chip-open img, .au-tile img, .au-sc img, .au-audio-ico img, .omnibar .tab-chip img) { filter: url(#au-tint-flat); }
+/* the tiles take a faint wash of the accent so the icons sit on a matching tile */
+html[data-au-tint] .au-tile:not(.au-add) { background: color-mix(in srgb, var(--au-accent) 10%, var(--au-surface)); }
+html[data-au-tint] .au-tile:not(.au-add):hover { background: color-mix(in srgb, var(--au-accent) 16%, var(--au-surface-hi)); }
+html[data-au-tint] .au-sc:not(.au-sc-add) { background: color-mix(in srgb, var(--au-accent) 10%, var(--au-hover)); }
+
+/* the three choices in Settings, each with a live preview */
+.au-tints { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.au-set .au-tintopt {
+  display: flex; flex-direction: column; align-items: flex-start; gap: 9px; padding: 12px 12px 11px; min-width: 0;
+  border-radius: 13px; border: 1px solid var(--au-line); background: var(--au-hover); color: var(--au-text);
+  font: inherit; font-size: 12.5px; font-weight: 600; cursor: pointer; text-align: left; position: relative;
+  transition: border-color 0.15s, background 0.15s, transform 0.12s;
+}
+.au-set .au-tintopt:hover { transform: translateY(-1px); border-color: var(--au-line-hi); }
+.au-set .au-tintopt.is-on { border-color: var(--au-accent); background: var(--au-soft); }
+.au-set .au-tintopt.is-on::after { content: "\2713"; position: absolute; top: 8px; right: 10px; font-size: 12px; color: var(--au-accent); }
+.au-tintopt .au-tp { display: flex; gap: 6px; }
+.au-tintopt .au-tp svg { width: 26px; height: 26px; display: block; border-radius: 7px; }
+.au-tintopt[data-tint="duo"] .au-tp svg { filter: url(#au-tint-duo); }
+.au-tintopt[data-tint="flat"] .au-tp svg { filter: url(#au-tint-flat); }
+.au-tintopt small { font-weight: 500; font-size: 11.5px; color: var(--au-muted); line-height: 1.35; }
+
+/* =====================================================================
+   Settings state by data-* attributes
+   The inline script after the Settings window (SettingsWiring.tsx) marks the selected
+   section, accent, theme and tint with data-on, and search with data-searching / data-hide /
+   data-empty / data-none. Attribute selectors are never renamed by the build, so these keep
+   working however the class names are rewritten. They mirror the .is-on / .is-active rules above.
+   ===================================================================== */
+.au-set-nav button[data-on="1"] { background: var(--au-soft); color: color-mix(in srgb, var(--au-accent) 70%, var(--au-text)); }
+.au-set[data-wired="1"] .au-pane[data-on="1"] { display: block; animation: au-pane-in 0.22s ease-out; }
+/* when the script owns the window, only the chosen section shows (the "not started yet" rule above stops applying) */
+.au-set[data-wired="1"]:not([data-searching="1"]) .au-pane[data-pane="appearance"]:not([data-on="1"]) { display: none; }
+.au-set[data-wired="1"][data-searching="1"] .au-pane:not([data-empty="1"]) { display: block; animation: none; }
+.au-set[data-wired="1"][data-searching="1"] .au-pane[data-empty="1"] { display: none; }
+.au-set[data-searching="1"] .au-pane-title { font-size: 13px; text-transform: none; letter-spacing: 0.01em; color: var(--au-muted); margin: 18px 0 8px; }
+.au-set[data-searching="1"][data-none="1"] .au-set-empty { display: block; }
+.au-set .settings-card[data-hide="1"], .au-set [data-hide="1"] { display: none !important; }
+.au-set .au-accent[data-on="1"] { box-shadow: 0 0 0 2px var(--au-bg1), 0 0 0 4px var(--chip); }
+.au-set .au-accent[data-on="1"]::before { content: "\2713\00a0"; }
+.au-set .au-theme[data-on="1"], .au-set .au-tintopt[data-on="1"] { border-color: var(--au-accent); background: var(--au-soft); }
+.au-set .au-theme[data-on="1"]::after, .au-set .au-tintopt[data-on="1"]::after { content: "\2713"; position: absolute; top: 8px; right: 10px; font-size: 12px; color: var(--au-accent); }
+.au-reset[hidden] { display: none; }
