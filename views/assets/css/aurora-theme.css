@@ -1,0 +1,1280 @@
+/* Aurora themes, accents and the sidebar Settings window.
+   Loaded after aurora.css / aurora-frame.css / aurora-games.css / aurora-extensions.css.
+
+   How it works
+   - html[data-au-theme="<id>"] picks a palette (the variables below). Aurora is the default.
+   - An accent (Settings > Appearance > Accent) sets html[data-au-accent] and --au-accent.
+     It recolors buttons and highlights ON TOP of the current theme.
+   - Picking a theme removes the accent, so the theme shows its own exact colors.
+   Logic: views/assets/js/aurora-theme.js */
+
+/* ---------- palettes ---------- */
+:root,
+html[data-au-theme="aurora"] {
+  --au-bg0: #050d0b;
+  --au-bg1: #08171a;
+  --au-bg2: #0d2b24;
+  --au-side-a: #0d1c17;
+  --au-side-b: #09110e;
+  --au-omni: #08130f;
+  --au-surface: rgba(9, 28, 24, 0.72);
+  --au-surface-hi: rgba(20, 60, 50, 0.7);
+  --au-input: rgba(5, 16, 14, 0.78);
+  --au-overlay: rgba(6, 20, 17, 0.96);
+  --au-drawer: rgba(5, 18, 15, 0.97);
+  --au-line: rgba(160, 255, 220, 0.12);
+  --au-line-hi: rgba(160, 255, 220, 0.3);
+  --au-text: #e6fff6;
+  --au-muted: #8fb5a8;
+  --au-hover: rgba(255, 255, 255, 0.07);
+  --au-accent: #4ade80;
+  --au-accent-ink: #06251a;
+  --au-ra: #22c55e; --au-rb: #2dd4bf; --au-rc: #38bdf8;
+  --au-rd: #818cf8; --au-re: #c084fc; --au-rf: #f472b6;
+  --au-go: linear-gradient(135deg, #14b8a6, #6366f1 60%, #c026d3);
+  --au-go-ink: #fff;
+  color-scheme: dark;
+}
+html[data-au-theme="midnight"] {
+  --au-bg0: #040814; --au-bg1: #070f24; --au-bg2: #0e1c42;
+  --au-side-a: #0a1228; --au-side-b: #070c1c; --au-omni: #060b1a;
+  --au-surface: rgba(10, 20, 50, 0.7); --au-surface-hi: rgba(30, 50, 110, 0.6);
+  --au-input: rgba(5, 10, 28, 0.8); --au-overlay: rgba(6, 12, 32, 0.96); --au-drawer: rgba(6, 11, 28, 0.97);
+  --au-line: rgba(150, 180, 255, 0.14); --au-line-hi: rgba(150, 180, 255, 0.34);
+  --au-text: #e6eeff; --au-muted: #8fa3c9;
+  --au-accent: #60a5fa; --au-accent-ink: #061a38;
+  --au-ra: #3b82f6; --au-rb: #6366f1; --au-rc: #22d3ee; --au-rd: #818cf8; --au-re: #a78bfa; --au-rf: #38bdf8;
+  --au-go: linear-gradient(135deg, #3b82f6, #6366f1 70%);
+}
+html[data-au-theme="darker"] {
+  --au-bg0: #000000; --au-bg1: #050507; --au-bg2: #121018;
+  --au-side-a: #08080a; --au-side-b: #040405; --au-omni: #050506;
+  --au-surface: rgba(18, 16, 22, 0.78); --au-surface-hi: rgba(40, 34, 48, 0.8);
+  --au-input: rgba(10, 9, 12, 0.85); --au-overlay: rgba(10, 9, 12, 0.97); --au-drawer: rgba(6, 6, 8, 0.98);
+  --au-line: rgba(255, 255, 255, 0.09); --au-line-hi: rgba(255, 255, 255, 0.24);
+  --au-text: #f1eef5; --au-muted: #9a94a6;
+  --au-accent: #f472b6; --au-accent-ink: #3a0720;
+  --au-ra: #f472b6; --au-rb: #e879f9; --au-rc: #c084fc; --au-rd: #a78bfa; --au-re: #fb7185; --au-rf: #f472b6;
+  --au-go: linear-gradient(135deg, #f472b6, #c026d3);
+}
+html[data-au-theme="forest"] {
+  --au-bg0: #040a05; --au-bg1: #08140a; --au-bg2: #14281a;
+  --au-side-a: #0b170d; --au-side-b: #070f09; --au-omni: #07110a;
+  --au-surface: rgba(14, 32, 18, 0.74); --au-surface-hi: rgba(30, 62, 36, 0.7);
+  --au-input: rgba(6, 15, 8, 0.8); --au-overlay: rgba(8, 20, 11, 0.96); --au-drawer: rgba(6, 16, 9, 0.97);
+  --au-line: rgba(170, 240, 150, 0.13); --au-line-hi: rgba(170, 240, 150, 0.32);
+  --au-text: #e8f5e0; --au-muted: #93b08a;
+  --au-accent: #a3e635; --au-accent-ink: #1a2c04;
+  --au-ra: #65a30d; --au-rb: #84cc16; --au-rc: #22c55e; --au-rd: #a3e635; --au-re: #4ade80; --au-rf: #bef264;
+  --au-go: linear-gradient(135deg, #84cc16, #22c55e);
+}
+html[data-au-theme="sunset"] {
+  --au-bg0: #0e0606; --au-bg1: #1a0b0b; --au-bg2: #3a1710;
+  --au-side-a: #1a0c0b; --au-side-b: #110707; --au-omni: #130808;
+  --au-surface: rgba(40, 18, 14, 0.72); --au-surface-hi: rgba(80, 36, 24, 0.7);
+  --au-input: rgba(20, 8, 7, 0.82); --au-overlay: rgba(24, 10, 8, 0.96); --au-drawer: rgba(18, 8, 7, 0.97);
+  --au-line: rgba(255, 190, 150, 0.14); --au-line-hi: rgba(255, 190, 150, 0.34);
+  --au-text: #fff1e6; --au-muted: #c4998a;
+  --au-accent: #fb923c; --au-accent-ink: #2e1204;
+  --au-ra: #f97316; --au-rb: #fb7185; --au-rc: #fbbf24; --au-rd: #f43f5e; --au-re: #c084fc; --au-rf: #f472b6;
+  --au-go: linear-gradient(135deg, #f97316, #f43f5e 70%, #c026d3);
+}
+html[data-au-theme="nord"] {
+  --au-bg0: #1d232a; --au-bg1: #232a33; --au-bg2: #2e3a48;
+  --au-side-a: #2b323d; --au-side-b: #242a33; --au-omni: #272e38;
+  --au-surface: rgba(59, 66, 82, 0.62); --au-surface-hi: rgba(76, 86, 106, 0.7);
+  --au-input: rgba(36, 42, 51, 0.85); --au-overlay: rgba(36, 42, 51, 0.97); --au-drawer: rgba(34, 40, 48, 0.98);
+  --au-line: rgba(216, 222, 233, 0.14); --au-line-hi: rgba(136, 192, 208, 0.45);
+  --au-text: #eceff4; --au-muted: #9aa5b8;
+  --au-accent: #88c0d0; --au-accent-ink: #14242b;
+  --au-ra: #88c0d0; --au-rb: #81a1c1; --au-rc: #8fbcbb; --au-rd: #5e81ac; --au-re: #b48ead; --au-rf: #bf616a;
+  --au-go: linear-gradient(135deg, #88c0d0, #5e81ac);
+}
+html[data-au-theme="mono"] {
+  --au-bg0: #070707; --au-bg1: #0e0e0e; --au-bg2: #1c1c1c;
+  --au-side-a: #111111; --au-side-b: #0a0a0a; --au-omni: #0b0b0b;
+  --au-surface: rgba(24, 24, 24, 0.8); --au-surface-hi: rgba(48, 48, 48, 0.8);
+  --au-input: rgba(10, 10, 10, 0.85); --au-overlay: rgba(12, 12, 12, 0.97); --au-drawer: rgba(8, 8, 8, 0.98);
+  --au-line: rgba(255, 255, 255, 0.11); --au-line-hi: rgba(255, 255, 255, 0.32);
+  --au-text: #f5f5f5; --au-muted: #a3a3a3;
+  --au-accent: #e5e5e5; --au-accent-ink: #111111;
+  --au-ra: #e5e5e5; --au-rb: #a3a3a3; --au-rc: #d4d4d4; --au-rd: #737373; --au-re: #f5f5f5; --au-rf: #a3a3a3;
+  --au-go: linear-gradient(135deg, #f5f5f5, #a3a3a3);
+  --au-go-ink: #111;
+}
+
+/* ===== Color themes: Sakura, Mocha, RGB Gamer, Teto Red, Glacier Frost (dark) / Snowman, Kitagawa (light) ===== */
+html[data-au-theme="sakura"] {
+  --au-bg0: #12080f; --au-bg1: #1c0f18; --au-bg2: #3a1a2e;
+  --au-side-a: #1f1019; --au-side-b: #160a11; --au-omni: #180b13;
+  --au-surface: rgba(44, 20, 34, 0.72); --au-surface-hi: rgba(88, 40, 66, 0.66);
+  --au-input: rgba(22, 9, 16, 0.84); --au-overlay: rgba(28, 12, 21, 0.97); --au-drawer: rgba(22, 9, 16, 0.98);
+  --au-line: rgba(255, 179, 207, 0.16); --au-line-hi: rgba(255, 179, 207, 0.42);
+  --au-text: #fff0f6; --au-muted: #c79bb0;
+  --au-accent: #ffb3cf; --au-accent-ink: #3a0a22;
+  --au-ra: #ffb3cf; --au-rb: #f9a8d4; --au-rc: #fda4af; --au-rd: #e9a8ff; --au-re: #fbcfe8; --au-rf: #ff8fb8;
+  --au-go: linear-gradient(135deg, #ff8fb8, #e9a8ff 70%); --au-go-ink: #3a0a22;
+}
+html[data-au-theme="mocha"] {
+  --au-bg0: #0f0a08; --au-bg1: #1a1210; --au-bg2: #35261f;
+  --au-side-a: #1d1411; --au-side-b: #140d0b; --au-omni: #16100d;
+  --au-surface: rgba(42, 30, 24, 0.74); --au-surface-hi: rgba(82, 60, 48, 0.7);
+  --au-input: rgba(20, 13, 10, 0.84); --au-overlay: rgba(26, 18, 14, 0.97); --au-drawer: rgba(20, 13, 10, 0.98);
+  --au-line: rgba(235, 200, 170, 0.15); --au-line-hi: rgba(235, 200, 170, 0.4);
+  --au-text: #f6ebe0; --au-muted: #b9a08c;
+  --au-accent: #d4a373; --au-accent-ink: #2a160a;
+  --au-ra: #d4a373; --au-rb: #e6b88a; --au-rc: #c98f6b; --au-rd: #f0d3b0; --au-re: #b8845a; --au-rf: #e9c9a0;
+  --au-go: linear-gradient(135deg, #d4a373, #b8845a 70%); --au-go-ink: #2a160a;
+}
+html[data-au-theme="rgb"] {
+  --au-bg0: #04040a; --au-bg1: #08060f; --au-bg2: #160c2a;
+  --au-side-a: #0b0814; --au-side-b: #06040c; --au-omni: #08060f;
+  --au-surface: rgba(18, 12, 34, 0.74); --au-surface-hi: rgba(44, 26, 84, 0.66);
+  --au-input: rgba(8, 5, 16, 0.86); --au-overlay: rgba(10, 7, 20, 0.97); --au-drawer: rgba(8, 5, 16, 0.98);
+  --au-line: rgba(160, 120, 255, 0.2); --au-line-hi: rgba(255, 43, 214, 0.5);
+  --au-text: #f3eeff; --au-muted: #a79bc9;
+  --au-accent: #ff2bd6; --au-accent-ink: #ffffff;
+  --au-ra: #ff2bd6; --au-rb: #19e6ff; --au-rc: #39ff6a; --au-rd: #ffd60a; --au-re: #8b5cf6; --au-rf: #ff3b3b;
+  --au-go: linear-gradient(120deg, #ff2b2b, #ffb000, #39ff6a, #19e6ff, #6a5cff, #ff2bd6); --au-go-ink: #08060f;
+}
+html[data-au-theme="teto"] {
+  --au-bg0: #0d0306; --au-bg1: #16060a; --au-bg2: #3a0c16;
+  --au-side-a: #1a070c; --au-side-b: #110408; --au-omni: #130508;
+  --au-surface: rgba(44, 12, 20, 0.74); --au-surface-hi: rgba(92, 22, 38, 0.68);
+  --au-input: rgba(20, 5, 9, 0.85); --au-overlay: rgba(26, 7, 12, 0.97); --au-drawer: rgba(20, 5, 9, 0.98);
+  --au-line: rgba(255, 110, 130, 0.18); --au-line-hi: rgba(255, 42, 74, 0.5);
+  --au-text: #fff0f2; --au-muted: #cf97a0;
+  --au-accent: #ff2a4a; --au-accent-ink: #ffffff;
+  --au-ra: #ff2a4a; --au-rb: #ff6b81; --au-rc: #ff9aa8; --au-rd: #d90429; --au-re: #ffb3bd; --au-rf: #f43f5e;
+  --au-go: linear-gradient(135deg, #ff2a4a, #b3001b 75%); --au-go-ink: #ffffff;
+}
+html[data-au-theme="glacier"] {
+  --au-bg0: #040d14; --au-bg1: #07161f; --au-bg2: #0f3347;
+  --au-side-a: #0a1c28; --au-side-b: #06121a; --au-omni: #08161f;
+  --au-surface: rgba(12, 40, 58, 0.72); --au-surface-hi: rgba(26, 78, 108, 0.66);
+  --au-input: rgba(5, 18, 28, 0.85); --au-overlay: rgba(7, 22, 33, 0.97); --au-drawer: rgba(5, 18, 28, 0.98);
+  --au-line: rgba(180, 235, 255, 0.17); --au-line-hi: rgba(127, 220, 255, 0.45);
+  --au-text: #ecfaff; --au-muted: #8fb8c9;
+  --au-accent: #7fdcff; --au-accent-ink: #04202e;
+  --au-ra: #7fdcff; --au-rb: #a5f3fc; --au-rc: #5cc8ff; --au-rd: #bae6fd; --au-re: #9bc4ff; --au-rf: #67e8f9;
+  --au-go: linear-gradient(135deg, #7fdcff, #4a9eff 70%); --au-go-ink: #04202e;
+}
+html[data-au-theme="snowman"] {
+  --au-bg0: #08111f; --au-bg1: #0d1a2e; --au-bg2: #17304f;
+  --au-side-a: #0c1a2d; --au-side-b: #08121f; --au-omni: #09141f;
+  --au-surface: rgba(16, 34, 60, 0.74); --au-surface-hi: rgba(34, 66, 108, 0.7);
+  --au-input: rgba(6, 14, 28, 0.82); --au-overlay: rgba(10, 22, 40, 0.97); --au-drawer: rgba(8, 18, 34, 0.98);
+  --au-line: rgba(190, 220, 255, 0.16); --au-line-hi: rgba(190, 220, 255, 0.4);
+  --au-text: #eef6ff; --au-muted: #8fa8c4; --au-hover: rgba(255, 255, 255, 0.07);
+  --au-accent: #ff8a1f; --au-accent-ink: #2a1300;
+  --au-ra: #ff8a1f; --au-rb: #ff5d73; --au-rc: #5cc8ff; --au-rd: #8da2ff; --au-re: #5fe0ae; --au-rf: #ffd166;
+  --au-go: linear-gradient(135deg, #ff8a1f, #e5384f); --au-go-ink: #ffffff;
+  color-scheme: dark;
+}
+html[data-au-theme="kitagawa"] {
+  --au-bg0: #170c11; --au-bg1: #24131b; --au-bg2: #43202f;
+  --au-side-a: #261419; --au-side-b: #190d12; --au-omni: #1c0f15;
+  --au-surface: rgba(54, 26, 38, 0.74); --au-surface-hi: rgba(96, 44, 66, 0.7);
+  --au-input: rgba(26, 12, 18, 0.84); --au-overlay: rgba(32, 16, 23, 0.97); --au-drawer: rgba(24, 12, 17, 0.98);
+  --au-line: rgba(255, 190, 215, 0.16); --au-line-hi: rgba(255, 126, 182, 0.5);
+  --au-text: #fff1ea; --au-muted: #c9a39a; --au-hover: rgba(255, 126, 182, 0.12);
+  --au-accent: #ff7eb6; --au-accent-ink: #3a0a22;
+  --au-ra: #ff7eb6; --au-rb: #f4a261; --au-rc: #e76f9a; --au-rd: #c77dff; --au-re: #ffb3a7; --au-rf: #f2b5d4;
+  --au-go: linear-gradient(135deg, #ff7eb6, #f4a261); --au-go-ink: #3a0a22;
+  color-scheme: dark;
+}
+/* Christmas family */
+html[data-au-theme="christmas"] {
+  --au-bg0: #060d07; --au-bg1: #0c1a0e; --au-bg2: #1f3a22;
+  --au-side-a: #0f1f12; --au-side-b: #09140b; --au-omni: #0a150c;
+  --au-surface: rgba(16, 38, 20, 0.74); --au-surface-hi: rgba(36, 70, 40, 0.72);
+  --au-input: rgba(6, 16, 8, 0.82); --au-overlay: rgba(8, 20, 10, 0.97); --au-drawer: rgba(7, 17, 9, 0.98);
+  --au-line: rgba(255, 120, 120, 0.2); --au-line-hi: rgba(255, 110, 110, 0.5);
+  --au-text: #fff6f1; --au-muted: #b6ccb4;
+  --au-accent: #e11d48; --au-accent-ink: #ffffff;
+  --au-ra: #16a34a; --au-rb: #dc2626; --au-rc: #fbbf24; --au-rd: #16a34a; --au-re: #ef4444; --au-rf: #fde68a;
+  --au-go: linear-gradient(135deg, #dc2626, #16a34a);
+  --au-go-ink: #fff;
+}
+html[data-au-theme="candycane"] {
+  --au-bg0: #12060a; --au-bg1: #200a12; --au-bg2: #461224;
+  --au-side-a: #240c15; --au-side-b: #170810; --au-omni: #19080f;
+  --au-surface: rgba(56, 16, 30, 0.72); --au-surface-hi: rgba(100, 28, 52, 0.7);
+  --au-input: rgba(26, 8, 14, 0.84); --au-overlay: rgba(30, 9, 16, 0.97); --au-drawer: rgba(22, 7, 12, 0.98);
+  --au-line: rgba(255, 200, 210, 0.18); --au-line-hi: rgba(255, 200, 210, 0.48);
+  --au-text: #fff0f3; --au-muted: #d49aa8;
+  --au-accent: #fb3f62; --au-accent-ink: #ffffff;
+  --au-ra: #fb3f62; --au-rb: #ffffff; --au-rc: #fb3f62; --au-rd: #fecdd3; --au-re: #fb3f62; --au-rf: #ffffff;
+  --au-go: repeating-linear-gradient(135deg, #fb3f62 0 8px, #ffffff 8px 16px);
+  --au-go-ink: #111;
+}
+html[data-au-theme="winter"] {
+  --au-bg0: #050e18; --au-bg1: #0a1a2e; --au-bg2: #17375a;
+  --au-side-a: #0c1d33; --au-side-b: #08121f; --au-omni: #09151f;
+  --au-surface: rgba(14, 36, 62, 0.72); --au-surface-hi: rgba(32, 72, 112, 0.66);
+  --au-input: rgba(6, 18, 32, 0.84); --au-overlay: rgba(8, 20, 36, 0.97); --au-drawer: rgba(7, 17, 30, 0.98);
+  --au-line: rgba(186, 230, 253, 0.16); --au-line-hi: rgba(186, 230, 253, 0.42);
+  --au-text: #eaf6ff; --au-muted: #8fb2cc;
+  --au-accent: #bae6fd; --au-accent-ink: #06263d;
+  --au-ra: #bae6fd; --au-rb: #7dd3fc; --au-rc: #e0f2fe; --au-rd: #93c5fd; --au-re: #c4b5fd; --au-rf: #a5f3fc;
+  --au-go: linear-gradient(135deg, #7dd3fc, #93c5fd);
+  --au-go-ink: #06263d;
+}
+html[data-au-theme="mistletoe"] {
+  --au-bg0: #050e08; --au-bg1: #0a1c10; --au-bg2: #173522;
+  --au-side-a: #0d2014; --au-side-b: #08150c; --au-omni: #09160d;
+  --au-surface: rgba(14, 40, 24, 0.74); --au-surface-hi: rgba(30, 74, 46, 0.7);
+  --au-input: rgba(6, 18, 10, 0.84); --au-overlay: rgba(8, 22, 13, 0.97); --au-drawer: rgba(6, 17, 10, 0.98);
+  --au-line: rgba(250, 220, 120, 0.18); --au-line-hi: rgba(250, 220, 120, 0.46);
+  --au-text: #f1f8ec; --au-muted: #9fbf9c;
+  --au-accent: #facc15; --au-accent-ink: #2b2204;
+  --au-ra: #22c55e; --au-rb: #facc15; --au-rc: #16a34a; --au-rd: #fde68a; --au-re: #4ade80; --au-rf: #fef9c3;
+  --au-go: linear-gradient(135deg, #22c55e, #facc15);
+  --au-go-ink: #052e16;
+}
+
+
+/* ===== Light mode: every theme has its own light palette (html[data-au-tone="light"]) ===== */
+html[data-au-theme="aurora"][data-au-tone="light"] {
+  --au-bg0: #e2f9f3; --au-bg1: #f0fcf9; --au-bg2: #ffffff;
+  --au-side-a: #f9fefc; --au-side-b: #eafbf6; --au-omni: #ffffff;
+  --au-surface: rgba(255, 255, 255, 0.86); --au-surface-hi: rgba(213, 246, 237, 0.95);
+  --au-input: rgba(255, 255, 255, 0.95); --au-overlay: rgba(255, 255, 255, 0.99); --au-drawer: rgba(249, 254, 252, 0.99);
+  --au-line: rgba(7, 34, 27, 0.13); --au-line-hi: rgba(7, 34, 27, 0.32);
+  --au-text: #07221b; --au-muted: #556e68; --au-hover: rgba(7, 34, 27, 0.07);
+  --au-accent: #0b8a5b; --au-accent-ink: #ffffff;
+  color-scheme: light;
+}
+html[data-au-theme="midnight"][data-au-tone="light"] {
+  --au-bg0: #e4ebfd; --au-bg1: #f1f5fe; --au-bg2: #ffffff;
+  --au-side-a: #f9fbff; --au-side-b: #ebf0fe; --au-omni: #ffffff;
+  --au-surface: rgba(255, 255, 255, 0.86); --au-surface-hi: rgba(216, 226, 252, 0.95);
+  --au-input: rgba(255, 255, 255, 0.95); --au-overlay: rgba(255, 255, 255, 0.99); --au-drawer: rgba(249, 251, 255, 0.99);
+  --au-line: rgba(9, 18, 38, 0.13); --au-line-hi: rgba(9, 18, 38, 0.32);
+  --au-text: #091226; --au-muted: #575f72; --au-hover: rgba(9, 18, 38, 0.07);
+  --au-accent: #2563eb; --au-accent-ink: #ffffff;
+  color-scheme: light;
+}
+html[data-au-theme="darker"][data-au-tone="light"] {
+  --au-bg0: #efedf4; --au-bg1: #f7f6f9; --au-bg2: #ffffff;
+  --au-side-a: #fcfbfd; --au-side-b: #f3f2f7; --au-omni: #ffffff;
+  --au-surface: rgba(255, 255, 255, 0.86); --au-surface-hi: rgba(232, 229, 239, 0.95);
+  --au-input: rgba(255, 255, 255, 0.95); --au-overlay: rgba(255, 255, 255, 0.99); --au-drawer: rgba(252, 251, 253, 0.99);
+  --au-line: rgba(22, 20, 28, 0.13); --au-line-hi: rgba(22, 20, 28, 0.32);
+  --au-text: #16141c; --au-muted: #636169; --au-hover: rgba(22, 20, 28, 0.07);
+  --au-accent: #db2777; --au-accent-ink: #ffffff;
+  color-scheme: light;
+}
+html[data-au-theme="forest"][data-au-tone="light"] {
+  --au-bg0: #ebf6e3; --au-bg1: #f5fbf1; --au-bg2: #ffffff;
+  --au-side-a: #fbfdf9; --au-side-b: #f1f9eb; --au-omni: #ffffff;
+  --au-surface: rgba(255, 255, 255, 0.86); --au-surface-hi: rgba(226, 242, 216, 0.95);
+  --au-input: rgba(255, 255, 255, 0.95); --au-overlay: rgba(255, 255, 255, 0.99); --au-drawer: rgba(251, 253, 249, 0.99);
+  --au-line: rgba(18, 31, 9, 0.13); --au-line-hi: rgba(18, 31, 9, 0.32);
+  --au-text: #121f09; --au-muted: #5f6c57; --au-hover: rgba(18, 31, 9, 0.07);
+  --au-accent: #4d7c0f; --au-accent-ink: #ffffff;
+  color-scheme: light;
+}
+html[data-au-theme="sunset"][data-au-tone="light"] {
+  --au-bg0: #feebde; --au-bg1: #fff5ef; --au-bg2: #ffffff;
+  --au-side-a: #fffbf8; --au-side-b: #fef1e8; --au-omni: #ffffff;
+  --au-surface: rgba(255, 255, 255, 0.86); --au-surface-hi: rgba(254, 227, 208, 0.95);
+  --au-input: rgba(255, 255, 255, 0.95); --au-overlay: rgba(255, 255, 255, 0.99); --au-drawer: rgba(255, 251, 248, 0.99);
+  --au-line: rgba(40, 18, 4, 0.13); --au-line-hi: rgba(40, 18, 4, 0.32);
+  --au-text: #281204; --au-muted: #745f52; --au-hover: rgba(40, 18, 4, 0.07);
+  --au-accent: #ea580c; --au-accent-ink: #ffffff;
+  color-scheme: light;
+}
+html[data-au-theme="nord"][data-au-tone="light"] {
+  --au-bg0: #e8edf3; --au-bg1: #f4f6f9; --au-bg2: #ffffff;
+  --au-side-a: #fafbfd; --au-side-b: #eff2f7; --au-omni: #ffffff;
+  --au-surface: rgba(255, 255, 255, 0.86); --au-surface-hi: rgba(223, 230, 238, 0.95);
+  --au-input: rgba(255, 255, 255, 0.95); --au-overlay: rgba(255, 255, 255, 0.99); --au-drawer: rgba(250, 251, 253, 0.99);
+  --au-line: rgba(15, 21, 28, 0.13); --au-line-hi: rgba(15, 21, 28, 0.32);
+  --au-text: #0f151c; --au-muted: #5c6268; --au-hover: rgba(15, 21, 28, 0.07);
+  --au-accent: #2f7d99; --au-accent-ink: #ffffff;
+  color-scheme: light;
+}
+html[data-au-theme="mono"][data-au-tone="light"] {
+  --au-bg0: #efefef; --au-bg1: #f7f7f7; --au-bg2: #ffffff;
+  --au-side-a: #fbfbfb; --au-side-b: #f3f3f3; --au-omni: #ffffff;
+  --au-surface: rgba(255, 255, 255, 0.86); --au-surface-hi: rgba(232, 232, 232, 0.95);
+  --au-input: rgba(255, 255, 255, 0.95); --au-overlay: rgba(255, 255, 255, 0.99); --au-drawer: rgba(251, 251, 251, 0.99);
+  --au-line: rgba(22, 22, 22, 0.13); --au-line-hi: rgba(22, 22, 22, 0.32);
+  --au-text: #161616; --au-muted: #636363; --au-hover: rgba(22, 22, 22, 0.07);
+  --au-accent: #262626; --au-accent-ink: #ffffff;
+  color-scheme: light;
+}
+html[data-au-theme="sakura"][data-au-tone="light"] {
+  --au-bg0: #fdeff4; --au-bg1: #fef7fa; --au-bg2: #ffffff;
+  --au-side-a: #fffcfd; --au-side-b: #fef4f7; --au-omni: #ffffff;
+  --au-surface: rgba(255, 255, 255, 0.86); --au-surface-hi: rgba(253, 233, 239, 0.95);
+  --au-input: rgba(255, 255, 255, 0.95); --au-overlay: rgba(255, 255, 255, 0.99); --au-drawer: rgba(255, 252, 253, 0.99);
+  --au-line: rgba(39, 23, 28, 0.13); --au-line-hi: rgba(39, 23, 28, 0.32);
+  --au-text: #27171c; --au-muted: #736469; --au-hover: rgba(39, 23, 28, 0.07);
+  --au-accent: #c2255c; --au-accent-ink: #ffffff;
+  color-scheme: light;
+}
+html[data-au-theme="mocha"][data-au-tone="light"] {
+  --au-bg0: #f2ece7; --au-bg1: #f9f5f3; --au-bg2: #ffffff;
+  --au-side-a: #fcfbfa; --au-side-b: #f6f1ee; --au-omni: #ffffff;
+  --au-surface: rgba(255, 255, 255, 0.86); --au-surface-hi: rgba(237, 227, 220, 0.95);
+  --au-input: rgba(255, 255, 255, 0.95); --au-overlay: rgba(255, 255, 255, 0.99); --au-drawer: rgba(252, 251, 250, 0.99);
+  --au-line: rgba(26, 19, 13, 0.13); --au-line-hi: rgba(26, 19, 13, 0.32);
+  --au-text: #1a130d; --au-muted: #67605b; --au-hover: rgba(26, 19, 13, 0.07);
+  --au-accent: #9a6234; --au-accent-ink: #ffffff;
+  color-scheme: light;
+}
+html[data-au-theme="rgb"][data-au-tone="light"] {
+  --au-bg0: #f3e7fe; --au-bg1: #f9f3fe; --au-bg2: #ffffff;
+  --au-side-a: #fcfaff; --au-side-b: #f6eefe; --au-omni: #ffffff;
+  --au-surface: rgba(255, 255, 255, 0.86); --au-surface-hi: rgba(238, 221, 253, 0.95);
+  --au-input: rgba(255, 255, 255, 0.95); --au-overlay: rgba(255, 255, 255, 0.99); --au-drawer: rgba(252, 250, 255, 0.99);
+  --au-line: rgba(27, 14, 40, 0.13); --au-line-hi: rgba(27, 14, 40, 0.32);
+  --au-text: #1b0e28; --au-muted: #685b74; --au-hover: rgba(27, 14, 40, 0.07);
+  --au-accent: #c026d3; --au-accent-ink: #ffffff;
+  color-scheme: light;
+}
+html[data-au-theme="teto"][data-au-tone="light"] {
+  --au-bg0: #fbdfe5; --au-bg1: #fdeff2; --au-bg2: #ffffff;
+  --au-side-a: #fef8fa; --au-side-b: #fce8ed; --au-omni: #ffffff;
+  --au-surface: rgba(255, 255, 255, 0.86); --au-surface-hi: rgba(249, 210, 218, 0.95);
+  --au-input: rgba(255, 255, 255, 0.95); --au-overlay: rgba(255, 255, 255, 0.99); --au-drawer: rgba(254, 248, 250, 0.99);
+  --au-line: rgba(36, 5, 12, 0.13); --au-line-hi: rgba(36, 5, 12, 0.32);
+  --au-text: #24050c; --au-muted: #705359; --au-hover: rgba(36, 5, 12, 0.07);
+  --au-accent: #e11d48; --au-accent-ink: #ffffff;
+  color-scheme: light;
+}
+html[data-au-theme="glacier"][data-au-tone="light"] {
+  --au-bg0: #e3f6fe; --au-bg1: #f1faff; --au-bg2: #ffffff;
+  --au-side-a: #f9fdff; --au-side-b: #ebf8fe; --au-omni: #ffffff;
+  --au-surface: rgba(255, 255, 255, 0.86); --au-surface-hi: rgba(215, 242, 254, 0.95);
+  --au-input: rgba(255, 255, 255, 0.95); --au-overlay: rgba(255, 255, 255, 0.99); --au-drawer: rgba(249, 253, 255, 0.99);
+  --au-line: rgba(9, 30, 40, 0.13); --au-line-hi: rgba(9, 30, 40, 0.32);
+  --au-text: #091e28; --au-muted: #576b74; --au-hover: rgba(9, 30, 40, 0.07);
+  --au-accent: #0284c7; --au-accent-ink: #ffffff;
+  color-scheme: light;
+}
+html[data-au-theme="christmas"][data-au-tone="light"] {
+  --au-bg0: #e2f1e7; --au-bg1: #f0f8f3; --au-bg2: #ffffff;
+  --au-side-a: #f9fcfa; --au-side-b: #eaf5ee; --au-omni: #ffffff;
+  --au-surface: rgba(255, 255, 255, 0.86); --au-surface-hi: rgba(213, 236, 221, 0.95);
+  --au-input: rgba(255, 255, 255, 0.95); --au-overlay: rgba(255, 255, 255, 0.99); --au-drawer: rgba(249, 252, 250, 0.99);
+  --au-line: rgba(8, 25, 14, 0.13); --au-line-hi: rgba(8, 25, 14, 0.32);
+  --au-text: #08190e; --au-muted: #56665b; --au-hover: rgba(8, 25, 14, 0.07);
+  --au-accent: #dc2626; --au-accent-ink: #ffffff;
+  color-scheme: light;
+}
+html[data-au-theme="candycane"][data-au-tone="light"] {
+  --au-bg0: #feebee; --au-bg1: #fff5f6; --au-bg2: #ffffff;
+  --au-side-a: #fffbfb; --au-side-b: #fff1f3; --au-omni: #ffffff;
+  --au-surface: rgba(255, 255, 255, 0.86); --au-surface-hi: rgba(254, 227, 231, 0.95);
+  --au-input: rgba(255, 255, 255, 0.95); --au-overlay: rgba(255, 255, 255, 0.99); --au-drawer: rgba(255, 251, 251, 0.99);
+  --au-line: rgba(40, 18, 21, 0.13); --au-line-hi: rgba(40, 18, 21, 0.32);
+  --au-text: #281215; --au-muted: #745f62; --au-hover: rgba(40, 18, 21, 0.07);
+  --au-accent: #e11d48; --au-accent-ink: #ffffff;
+  color-scheme: light;
+}
+html[data-au-theme="winter"][data-au-tone="light"] {
+  --au-bg0: #edf9ff; --au-bg1: #f6fcff; --au-bg2: #ffffff;
+  --au-side-a: #fbfeff; --au-side-b: #f2fbff; --au-omni: #ffffff;
+  --au-surface: rgba(255, 255, 255, 0.86); --au-surface-hi: rgba(229, 246, 254, 0.95);
+  --au-input: rgba(255, 255, 255, 0.95); --au-overlay: rgba(255, 255, 255, 0.99); --au-drawer: rgba(251, 254, 255, 0.99);
+  --au-line: rgba(20, 34, 40, 0.13); --au-line-hi: rgba(20, 34, 40, 0.32);
+  --au-text: #142228; --au-muted: #616e74; --au-hover: rgba(20, 34, 40, 0.07);
+  --au-accent: #0369a1; --au-accent-ink: #ffffff;
+  color-scheme: light;
+}
+html[data-au-theme="mistletoe"][data-au-tone="light"] {
+  --au-bg0: #e6f1e8; --au-bg1: #f2f8f3; --au-bg2: #ffffff;
+  --au-side-a: #fafcfa; --au-side-b: #edf5ee; --au-omni: #ffffff;
+  --au-surface: rgba(255, 255, 255, 0.86); --au-surface-hi: rgba(219, 235, 222, 0.95);
+  --au-input: rgba(255, 255, 255, 0.95); --au-overlay: rgba(255, 255, 255, 0.99); --au-drawer: rgba(250, 252, 250, 0.99);
+  --au-line: rgba(12, 25, 14, 0.13); --au-line-hi: rgba(12, 25, 14, 0.32);
+  --au-text: #0c190e; --au-muted: #5a665c; --au-hover: rgba(12, 25, 14, 0.07);
+  --au-accent: #a16207; --au-accent-ink: #ffffff;
+  color-scheme: light;
+}
+html[data-au-style="glass"][data-au-tone="light"] {
+  --au-side-a: rgba(255, 255, 255, calc(var(--gl-fill) * 3 + 0.26)); --au-side-b: rgba(255, 255, 255, calc(var(--gl-fill) * 3 + 0.2));
+  --au-omni: rgba(255, 255, 255, calc(var(--gl-fill) * 3 + 0.24));
+  --au-surface: rgba(255, 255, 255, calc(var(--gl-fill) * 3 + 0.2)); --au-surface-hi: rgba(255, 255, 255, calc(var(--gl-fill) * 3 + 0.4));
+  --au-input: rgba(255, 255, 255, 0.55); --au-overlay: rgba(255, 255, 255, calc(var(--gl-pop) + 0.32)); --au-drawer: rgba(255, 255, 255, calc(var(--gl-pop) + 0.34));
+  --au-line: color-mix(in srgb, var(--au-text) calc(var(--gl-edge) * 40%), transparent); --au-line-hi: color-mix(in srgb, var(--au-text) calc(var(--gl-edge) * 80%), transparent);
+  --au-hover: color-mix(in srgb, var(--au-text) 8%, transparent);
+}
+html[data-au-theme="snowman"][data-au-tone="light"] {
+  --au-bg0: #e4edf6; --au-bg1: #f3f8fc; --au-bg2: #ffffff;
+  --au-side-a: #ffffff; --au-side-b: #eef4fa; --au-omni: #ffffff;
+  --au-surface: rgba(255, 255, 255, 0.88); --au-surface-hi: rgba(224, 236, 248, 0.96);
+  --au-input: rgba(255, 255, 255, 0.96); --au-overlay: rgba(255, 255, 255, 0.99); --au-drawer: rgba(248, 252, 255, 0.99);
+  --au-line: rgba(30, 60, 90, 0.13); --au-line-hi: rgba(30, 60, 90, 0.32);
+  --au-text: #1a2633; --au-muted: #5b6b7c; --au-hover: rgba(30, 60, 90, 0.07);
+  --au-accent: #ff8a1f; --au-accent-ink: #2a1300;
+  --au-ra: #ff8a1f; --au-rb: #e5384f; --au-rc: #38a3e8; --au-rd: #6c7fd8; --au-re: #2fa97c; --au-rf: #f5b301;
+  --au-go: linear-gradient(135deg, #ff8a1f, #e5384f); --au-go-ink: #ffffff;
+  color-scheme: light;
+}
+html[data-au-theme="kitagawa"][data-au-tone="light"] {
+  --au-bg0: #f6e6d2; --au-bg1: #fff3e4; --au-bg2: #fffaf3;
+  --au-side-a: #fffaf3; --au-side-b: #fbeedd; --au-omni: #fffaf3;
+  --au-surface: rgba(255, 250, 243, 0.9); --au-surface-hi: rgba(255, 225, 232, 0.95);
+  --au-input: rgba(255, 252, 247, 0.97); --au-overlay: rgba(255, 250, 243, 0.99); --au-drawer: rgba(255, 247, 238, 0.99);
+  --au-line: rgba(120, 60, 60, 0.14); --au-line-hi: rgba(255, 126, 182, 0.55);
+  --au-text: #3a2430; --au-muted: #8a6872; --au-hover: rgba(255, 126, 182, 0.12);
+  --au-accent: #ff7eb6; --au-accent-ink: #3a0a22;
+  --au-ra: #ff7eb6; --au-rb: #f4a261; --au-rc: #e76f9a; --au-rd: #c77dff; --au-re: #ffb3a7; --au-rf: #f2b5d4;
+  --au-go: linear-gradient(135deg, #ff7eb6, #f4a261); --au-go-ink: #3a0a22;
+  color-scheme: light;
+}
+
+/* ---------- accent on top of a theme ---------- */
+html[data-au-accent] {
+  --au-go: var(--au-accent);
+  --au-go-ink: var(--au-accent-ink);
+  --au-ra: var(--au-accent);
+  --au-rb: color-mix(in srgb, var(--au-accent) 75%, #fff);
+  --au-rc: color-mix(in srgb, var(--au-accent) 55%, #fff);
+  --au-rd: var(--au-accent);
+  --au-re: color-mix(in srgb, var(--au-accent) 75%, #fff);
+  --au-rf: color-mix(in srgb, var(--au-accent) 55%, #fff);
+}
+:root {
+  --au-pill: color-mix(in srgb, var(--au-accent) 38%, #fff);
+  --au-pill-ink: color-mix(in srgb, var(--au-accent) 12%, #000);
+  --au-soft: color-mix(in srgb, var(--au-accent) 16%, transparent);
+  --au-grad: linear-gradient(90deg, var(--au-ra), var(--au-rb), var(--au-rc), var(--au-rd), var(--au-re), var(--au-rf), var(--au-ra));
+}
+html[data-au-tone="light"] { --au-pill: color-mix(in srgb, var(--au-accent) 22%, #fff); }
+html[data-au-tone="light"] { --au-pill-ink: color-mix(in srgb, var(--au-accent) 70%, #000); }
+
+/* ---------- Aurora pages pick the palette up ---------- */
+#au-home, #au-drawer {
+  --panel: var(--au-surface);
+  --line: var(--au-line);
+  --text: var(--au-text);
+  --muted: var(--au-muted);
+  --mint: var(--au-pill);
+  --grad: var(--au-grad);
+}
+#au-home { background: radial-gradient(120% 90% at 50% 0%, var(--au-bg2) 0%, var(--au-bg1) 45%, var(--au-bg0) 100%); }
+.au-aurora i:nth-child(1) { background: linear-gradient(90deg, transparent, var(--au-ra) 22%, var(--au-rb) 48%, var(--au-rc) 70%, transparent); }
+.au-aurora i:nth-child(2) { background: linear-gradient(90deg, transparent 5%, var(--au-rd) 30%, var(--au-re) 55%, var(--au-rf) 80%, transparent); }
+.au-aurora i:nth-child(3) { background: linear-gradient(90deg, transparent 10%, var(--au-rb) 35%, var(--au-rc) 60%, transparent 90%); }
+html[data-au-tone="light"] .au-aurora i { opacity: 0.22; }
+.au-halo { color: var(--au-rb); }
+.au-bar { background: var(--au-input); border-color: var(--au-line); }
+.au-bar:focus-within { border-color: var(--au-line-hi); box-shadow: 0 8px 36px color-mix(in srgb, var(--au-accent) 22%, transparent); }
+.au-bar select.search-engine-list { background: var(--au-hover); color: var(--au-muted); }
+#au-search-input::placeholder { color: var(--au-muted); }
+button.au-go { background: var(--au-go); color: var(--au-go-ink); box-shadow: 0 4px 16px color-mix(in srgb, var(--au-accent) 35%, transparent); }
+button.au-go svg { stroke: var(--au-go-ink); }
+#au-home .au-ac, .au-ac { background: var(--au-overlay); border-color: var(--au-line); }
+#au-home .au-ac li:hover { background: var(--au-hover); }
+.au-weather { background: var(--au-hover); }
+.au-tile { background: var(--au-surface); border-color: var(--au-line); }
+.au-tile:hover { background: var(--au-surface-hi); border-color: var(--au-line-hi); }
+.au-tile .au-fb { background: var(--au-go); color: var(--au-go-ink); }
+#au-drawer { background: var(--au-drawer); }
+
+/* tab panel + bar */
+#au-tabs { background: linear-gradient(180deg, var(--au-side-a) 0%, var(--au-side-b) 100%); color: var(--au-text); border-right-color: var(--au-line); }
+.au-tabs-nav button, .au-tabs-link, .au-tabs-link i, .au-sc-add, #au-tabs .tab-chip { color: var(--au-muted); }
+.au-tabs-link, #au-tabs .tab-chip { color: var(--au-text); }
+#au-tabs #new-tab { border-color: var(--au-line); }
+#au-tabs #new-tab:hover { border-color: var(--au-line-hi); }
+#au-tabs .tab-chip:hover { background: var(--au-hover); }
+#au-tabs .tab-chip.tab-chip-active,
+#au-tabs .au-tabs-link.au-active { background: var(--au-pill); color: var(--au-pill-ink); }
+#au-tabs .au-tabs-link.au-active i { color: var(--au-pill-ink); }
+#au-tabs.au-home-mode .tab-chip.tab-chip-active { background: none; color: var(--au-text); }
+#au-tabs :is(button, a):focus-visible { outline-color: var(--au-accent); }
+.omnibar { background: var(--au-omni); border-bottom-color: var(--au-line); }
+.omnibar > .dropdown-parent > button { color: var(--au-muted); }
+.omnibar > #au-panel-toggle.au-on { background: var(--au-soft); color: var(--au-accent); }
+#au-tabs-fab, #au-split-hint { background: var(--au-overlay); color: var(--au-text); }
+#tab-frames.au-split-on { background: var(--au-omni); }
+.au-audio.au-playing { border-color: var(--au-line-hi); color: var(--au-text); }
+.au-lock.au-secure { color: #22c55e; }
+html[data-au-tone="light"] .omnibar { box-shadow: 0 1px 0 var(--au-line); }
+
+/* games + extensions pages */
+#au-games, #au-ext { background: var(--au-bg0); color: var(--au-text); }
+.ag-chip, .ag-select, .ag-search { background: var(--au-surface); color: var(--au-muted); border-color: var(--au-line); }
+.ag-chip.ag-on { background: var(--au-pill); color: var(--au-pill-ink); border-color: var(--au-pill); }
+.ag-fb { color: var(--au-accent); }
+.ag-status { color: var(--au-muted); }
+.ae-badge { background: var(--au-soft); color: var(--au-accent); }
+.ae-sub, .ae-desc, .ae-rate, .ae-count, .ae-empty { color: var(--au-muted); }
+.ae-btn { background: var(--au-surface); color: var(--au-text); border-color: var(--au-line); }
+.ae-btn:hover { background: var(--au-surface-hi); }
+.ae-card { background: var(--au-surface); border-color: var(--au-line); }
+.ae-ico { background: var(--au-surface-hi); color: var(--au-muted); }
+.ae-pill { background: var(--au-soft); color: var(--au-accent); }
+.ae-pill.ae-off { background: var(--au-hover); color: var(--au-muted); }
+#au-tabs .au-dock button.au-dock-ext.au-active { background: var(--au-soft); color: var(--au-accent); }
+.au-ext-popup { background: var(--au-overlay); border-color: var(--au-line); }
+
+/* =====================================================================
+   Settings window: sidebar on the left, one section at a time on the right
+   ===================================================================== */
+.omnibar .dropdown-settings { background: color-mix(in srgb, var(--au-bg0) 55%, transparent); }
+.settings-content.au-set {
+  --set-pad: 26px;
+  position: relative;
+  display: grid;
+  grid-template-columns: 224px minmax(0, 1fr);
+  gap: 0;
+  padding: 0;
+  overflow: hidden;
+  overflow: clip;   /* clip cannot be scrolled by focus() or find-in-page, so the window never slides up under its header */
+  width: min(1040px, calc(100vw - 24px));
+  height: min(740px, calc(100dvh - 24px));
+  max-height: none;
+  margin: 12px auto;
+  border-radius: 20px;
+  background: linear-gradient(160deg, var(--au-bg2) -40%, var(--au-bg1) 40%, var(--au-bg0) 120%);
+  border: 1px solid var(--au-line);
+  color: var(--au-text);
+  font-family: "Plus Jakarta Sans", "Rethink Sans", "Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
+  box-shadow: 0 30px 90px rgba(0, 0, 0, 0.5);
+}
+.au-set * { box-sizing: border-box; }
+.au-set-side {
+  display: flex; flex-direction: column; gap: 12px; min-height: 0;
+  padding: 24px 14px 16px 18px;
+  border-right: 1px solid var(--au-line);
+  background: color-mix(in srgb, var(--au-bg0) 35%, transparent);
+}
+.au-set-title { margin: 0 0 2px 6px; font-size: 26px; font-weight: 800; letter-spacing: -0.02em; color: var(--au-text); }
+.au-set-search {
+  width: 100%; height: 38px; padding: 0 12px 0 34px; border-radius: 11px; font: inherit; font-size: 13px;
+  color: var(--au-text); background: var(--au-input) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238a9aa0' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.5-3.5'/%3E%3C/svg%3E") no-repeat 11px 50% / 15px;
+  border: 1px solid var(--au-line); outline: none; margin: 0;
+}
+.au-set-search:focus { border-color: var(--au-accent); }
+.au-set-search::placeholder { color: var(--au-muted); }
+.au-set-nav { display: flex; flex-direction: column; gap: 2px; overflow-y: auto; min-height: 0; }
+.au-set-nav button {
+  display: flex; align-items: center; gap: 11px; width: 100%; padding: 10px 12px; border: 0; border-radius: 11px;
+  background: none; color: var(--au-muted); font: inherit; font-size: 14px; font-weight: 600; text-align: left; cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+.au-set-nav button i { width: 16px; text-align: center; font-size: 13px; opacity: 0.9; }
+.au-set-nav button:hover { background: var(--au-hover); color: var(--au-text); }
+.au-set-nav button.is-active { background: var(--au-soft); color: var(--au-accent); }
+.au-set-nav button:focus-visible { outline: 2px solid var(--au-accent); outline-offset: -2px; }
+.au-set-nav button[hidden] { display: none; }
+
+.au-set-main { position: relative; min-width: 0; min-height: 0; overflow-y: auto; padding: var(--set-pad) var(--set-pad) 32px; scrollbar-width: thin; }
+.au-set .close-settings-btn {
+  position: absolute; top: 16px; right: 18px; z-index: 3; margin: 0;
+  width: 38px; height: 38px; border-radius: 11px; border: 1px solid var(--au-line); cursor: pointer;
+  background: var(--au-input); color: var(--au-text); font: inherit; font-size: 24px; line-height: 1;
+}
+.au-set .close-settings-btn:hover { color: var(--au-accent); border-color: var(--au-accent); transform: none; }
+.au-pane { display: none; max-width: 720px; }
+.au-pane.is-active { display: block; animation: au-pane-in 0.22s ease-out; }
+/* if the Settings script has not started (yet), still show the first section instead of an empty window */
+.au-set:not(.au-ready) .au-pane[data-pane="appearance"] { display: block; }
+.au-set.is-searching .au-pane { display: block; animation: none; }
+@keyframes au-pane-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+.au-pane-title { margin: 0 0 16px; font-size: 22px; font-weight: 800; letter-spacing: -0.01em; }
+.au-set.is-searching .au-pane-title { font-size: 13px; text-transform: none; letter-spacing: 0.01em; color: var(--au-muted); margin: 18px 0 8px; }
+.au-set.is-searching .au-pane.is-empty { display: none; }
+.au-set-empty { display: none; color: var(--au-muted); padding: 30px 0; text-align: center; }
+.au-set.is-searching.has-none .au-set-empty { display: block; }
+
+/* cards inside the window */
+.au-set .settings-card, .au-set .au-card {
+  padding: 16px 18px; border-radius: 16px; gap: 12px; margin: 0 0 14px;
+  background: var(--au-surface); border: 1px solid var(--au-line); color: var(--au-text);
+}
+.au-set .settings-card.is-hidden { display: none; }
+.au-set .cseltitle { margin: 0; font-size: 15px; font-weight: 700; text-transform: none; letter-spacing: 0.01em; color: var(--au-text); }
+.au-set .setting-description { color: var(--au-muted); font-size: 12.5px; line-height: 1.45; }
+.au-set .setting-label { color: var(--au-text); font-weight: 600; font-size: 14px; }
+.au-set .setting-field > label { color: var(--au-text); }
+.au-set .setting-row + .setting-row { border-top-color: var(--au-line); }
+.au-set select, .au-set input[type="text"] {
+  background: var(--au-input); color: var(--au-text); border: 1px solid var(--au-line); border-radius: 10px;
+}
+.au-set select option { color: #111; background: #fff; }
+.au-set select:focus, .au-set input[type="text"]:focus { border-color: var(--au-accent); outline: none; box-shadow: 0 0 0 3px var(--au-soft); }
+.au-set input:is([type="submit"], [type="button"]) {
+  background: var(--au-accent); color: var(--au-accent-ink); border: 0; border-radius: 10px; font-weight: 700; cursor: pointer;
+}
+.au-set input:is([type="submit"], [type="button"]):hover { filter: brightness(1.08); }
+.au-set .switch { background: var(--au-hover); border: 1px solid var(--au-line); }
+.au-set .switch::after { background: var(--au-muted); }
+.au-set .switch:checked { background: var(--au-accent); border-color: var(--au-accent); }
+.au-set .switch:checked::after { background: var(--au-accent-ink); }
+.au-set .settings-help-link, .au-set a { color: var(--au-accent); }
+.au-set .settings-collapse { padding: 0; }
+.au-set .settings-collapse-header { padding: 16px 18px; }
+.au-set .settings-collapse-body { padding: 0 18px 16px; }
+.au-set .fingerprint-view, .au-set .fingerprint-preset { color: var(--au-text); }
+.au-set .fingerprint-view.is-active, .au-set input.fingerprint-preset.is-selected { background: var(--au-accent); color: var(--au-accent-ink); }
+
+/* Appearance: accents and themes */
+.au-sub-h { margin: 0 0 4px; font-size: 15px; font-weight: 700; text-transform: none; letter-spacing: 0.01em; }
+.au-sub-p { margin: 0 0 12px; color: var(--au-muted); font-size: 12.5px; line-height: 1.45; }
+.au-accents { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.au-set .au-accent {
+  position: relative; height: 38px; padding: 0 6px; border: 2px solid transparent; border-radius: 11px; cursor: pointer;
+  font: inherit; font-size: 12.5px; font-weight: 700; color: var(--chip-ink, #111); background: var(--chip);
+  transition: transform 0.12s, box-shadow 0.15s;
+}
+.au-set .au-accent:hover { transform: translateY(-1px); }
+.au-set .au-accent.is-on { box-shadow: 0 0 0 2px var(--au-bg1), 0 0 0 4px var(--chip); }
+
+.au-themes { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.au-set .au-theme {
+  display: flex; flex-direction: column; align-items: flex-start; gap: 9px; padding: 12px 12px 11px; min-width: 0;
+  border-radius: 13px; border: 1px solid var(--au-line); background: var(--au-hover); color: var(--au-text);
+  font: inherit; font-size: 12.5px; font-weight: 600; cursor: pointer; text-align: left; position: relative;
+  transition: border-color 0.15s, background 0.15s, transform 0.12s;
+}
+.au-set .au-theme:hover { transform: translateY(-1px); border-color: var(--au-line-hi); }
+.au-set .au-theme .au-sw {
+  width: 26px; height: 26px; border-radius: 8px; background: var(--sw); display: block;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.15), 0 0 0 3px var(--sw-bg, transparent);
+}
+.au-set .au-theme.is-on { border-color: var(--au-accent); background: var(--au-soft); }
+
+.au-set .au-theme-xmas { border-color: transparent; }
+.au-reset {
+  margin-top: 12px; background: none; border: 1px solid var(--au-line); border-radius: 10px; color: var(--au-muted);
+  font: inherit; font-size: 12.5px; padding: 7px 12px; cursor: pointer;
+}
+.au-reset:hover { color: var(--au-text); border-color: var(--au-line-hi); }
+.au-about-links { display: flex; flex-direction: column; gap: 4px; }
+.au-about-links a { padding: 8px 0; text-decoration: none; font-weight: 600; font-size: 14px; border-bottom: 1px solid var(--au-line); }
+
+@media (max-width: 760px) {
+  .settings-content.au-set {
+    grid-template-columns: 1fr; grid-template-rows: auto minmax(0, 1fr);
+    width: calc(100vw - 16px); height: calc(100dvh - 16px); margin: 8px auto; --set-pad: 16px;
+  }
+  .au-set-side { padding: 14px 12px 8px; border-right: 0; border-bottom: 1px solid var(--au-line); gap: 8px; }
+  .au-set-title { font-size: 20px; margin: 0; }
+  .au-set-nav { flex-direction: row; overflow-x: auto; overflow-y: hidden; gap: 4px; padding-bottom: 4px; }
+  .au-set-nav button { width: auto; flex: none; padding: 8px 12px; }
+  .au-accents, .au-themes { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .au-set .close-settings-btn { top: 10px; right: 10px; }
+  .au-set-main { padding-top: 14px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .au-pane.is-active { animation: none; }
+}
+.au-set .is-hidden { display: none !important; }
+.au-set [data-search] > .settings-card { margin-bottom: 0; }
+/* beat the older #csel input rules */
+#csel .au-set-search { border: 1px solid var(--au-line); background-color: var(--au-input); color: var(--au-text); border-radius: 11px; box-shadow: none; }
+#csel .au-set-search:focus { border-color: var(--au-accent); box-shadow: 0 0 0 3px var(--au-soft); }
+.au-set-nav button.is-active { color: color-mix(in srgb, var(--au-accent) 70%, var(--au-text)); }
+/* phone fixes: stop the older mobile #csel sizing rules from shrinking controls */
+.au-set-side { min-width: 0; }
+#csel .au-set-search { padding: 0 12px 0 34px; margin: 0; width: 100%; font-size: 13px; }
+@media (max-width: 760px) {
+  .settings-content.au-set { grid-template-columns: minmax(0, 1fr); }
+  #csel .au-set select, #csel .au-set .setting-field select { width: 100%; margin: 0; padding: 9px 10px; font-size: 14px; }
+  #csel .au-set .cloakform input:not([type="checkbox"]) { margin: 0; padding: 9px 10px; font-size: 14px; }
+}
+/* the older "#csel input / #csel select" rules (red border, nord colors) outrank the rules above, so repeat them with #csel */
+#csel .au-set select,
+#csel .au-set input[type="text"] { background-color: var(--au-input); color: var(--au-text); border: 1px solid var(--au-line); border-radius: 10px; }
+#csel .au-set select:focus,
+#csel .au-set input[type="text"]:focus { border-color: var(--au-accent); box-shadow: 0 0 0 3px var(--au-soft); }
+#csel .au-set input:is([type="submit"], [type="button"]) { background-color: var(--au-accent); color: var(--au-accent-ink); border: 0; border-radius: 10px; }
+#csel .au-set input:is([type="submit"], [type="button"]):hover { background-color: var(--au-accent); transform: none; filter: brightness(1.08); }
+#csel .au-set input:is([type="submit"], [type="button"]):active { background-color: var(--au-accent); }
+#csel .au-set .au-set-search { border: 1px solid var(--au-line); }
+#csel .au-set .au-set-search:focus { border-color: var(--au-accent); }
+
+/* ---------- line icons (inline SVG) ---------- */
+:root { --au-icon: #ffffff; }
+html[data-au-tone="light"] { --au-icon: #17212c; }
+.au-svg { width: 1em; height: 1em; flex: none; display: block; }
+/* tab panel button grid: white icons */
+#au-tabs .au-dock button { color: var(--au-icon); font-size: 22px; }
+#au-tabs .au-dock button .au-svg { width: 22px; height: 22px; stroke-width: 1.9; }
+#au-tabs .au-dock button:hover { background: var(--au-hover); color: var(--au-icon); }
+#au-tabs .au-dock button.au-active { background: var(--au-pill); color: var(--au-pill-ink); }
+#au-tabs .au-dock button.au-dock-ext.au-active { background: var(--au-pill); color: var(--au-pill-ink); }
+/* settings sidebar icons */
+.au-set-nav button .au-svg { width: 17px; height: 17px; stroke-width: 2; }
+.au-set-nav button { color: var(--au-icon); opacity: 0.78; }
+.au-set-nav button:hover, .au-set-nav button.is-active { opacity: 1; }
+.au-set-nav button.is-active { color: color-mix(in srgb, var(--au-accent) 70%, var(--au-icon)); }
+
+/* =====================================================================
+   Icon tint (Settings > Appearance > Icon tint)
+   html[data-au-tint="duo"|"outline"]: duo runs favicons through the SVG filter that
+   aurora-theme.js builds from the current accent (#au-tint-svg); outline swaps in line icons.
+   duo  = detail kept, recolored from a dark shade to a light tint of the accent
+   outline = line/brand icons with no backing box (tabs, shortcuts and the audio chip); sites without one keep their normal favicon
+   ===================================================================== */
+html[data-au-tint="duo"] :is(#au-tabs .tab-chip-open img, .au-tile img, .au-sc img, .au-audio-ico img, .omnibar .tab-chip img) { filter: url(#au-tint-duo); }
+/* Outline: sites with a line icon get it on an accent tile; every other site keeps its normal favicon */
+html[data-au-tint="outline"] :is(#au-tabs .tab-chip-open img, .au-tile img, .au-sc img, .au-audio-ico img, .omnibar .tab-chip img)[data-au-ol] { filter: none; object-fit: contain; }
+/* the icon itself sits straight on the tile: no box, border or background behind the glyph */
+html[data-au-tint="outline"] :is(.au-tile img, .au-sc img)[data-au-ol] {
+  box-sizing: border-box; padding: 5px; border: 0; border-radius: 0; background: none; box-shadow: none;
+}
+html[data-au-tint="outline"] .au-tile img[data-au-ol] { width: 38px; height: 38px; }
+html[data-au-tint="outline"] :is(#au-tabs .tab-chip-open img, .au-audio-ico img, .omnibar .tab-chip img)[data-au-ol] {
+  background: none; border: 0; border-radius: 0;
+}
+/* the tiles take a faint wash of the accent so the icons sit on a matching tile */
+html[data-au-tint] .au-tile:not(.au-add) { background: color-mix(in srgb, var(--au-accent) 10%, var(--au-surface)); }
+html[data-au-tint] .au-tile:not(.au-add):hover { background: color-mix(in srgb, var(--au-accent) 16%, var(--au-surface-hi)); }
+html[data-au-tint] .au-sc:not(.au-sc-add) { background: color-mix(in srgb, var(--au-accent) 10%, var(--au-hover)); }
+
+/* the choices in Settings, each with a live preview */
+.au-tints { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; }
+.au-set .au-tintopt {
+  display: flex; flex-direction: column; align-items: flex-start; gap: 9px; padding: 12px 12px 11px; min-width: 0;
+  border-radius: 13px; border: 1px solid var(--au-line); background: var(--au-hover); color: var(--au-text);
+  font: inherit; font-size: 12.5px; font-weight: 600; cursor: pointer; text-align: left; position: relative;
+  transition: border-color 0.15s, background 0.15s, transform 0.12s;
+}
+.au-set .au-tintopt:hover { transform: translateY(-1px); border-color: var(--au-line-hi); }
+.au-set .au-tintopt.is-on { border-color: var(--au-accent); background: var(--au-soft); }
+
+.au-tintopt .au-tp { display: flex; gap: 6px; }
+.au-tintopt .au-tp svg { width: 26px; height: 26px; display: block; border-radius: 7px; }
+.au-tintopt[data-tint="duo"] .au-tp svg { filter: url(#au-tint-duo); }
+.au-tintopt[data-tint="outline"] .au-tp svg { color: var(--au-accent); }
+.au-tintopt small { font-weight: 500; font-size: 11.5px; color: var(--au-muted); line-height: 1.35; }
+
+/* =====================================================================
+   Settings state by data-* attributes
+   The inline script after the Settings window (SettingsWiring.tsx) marks the selected
+   section, accent, theme and tint with data-on, and search with data-searching / data-hide /
+   data-empty / data-none. Attribute selectors are never renamed by the build, so these keep
+   working however the class names are rewritten. They mirror the .is-on / .is-active rules above.
+   ===================================================================== */
+.au-set-nav button[data-on="1"] { background: var(--au-soft); color: color-mix(in srgb, var(--au-accent) 70%, var(--au-text)); }
+.au-set[data-wired="1"] .au-pane[data-on="1"] { display: block; animation: au-pane-in 0.22s ease-out; }
+/* when the script owns the window, only the chosen section shows (the "not started yet" rule above stops applying) */
+.au-set[data-wired="1"]:not([data-searching="1"]) .au-pane[data-pane="appearance"]:not([data-on="1"]) { display: none; }
+.au-set[data-wired="1"][data-searching="1"] .au-pane:not([data-empty="1"]) { display: block; animation: none; }
+.au-set[data-wired="1"][data-searching="1"] .au-pane[data-empty="1"] { display: none; }
+.au-set[data-searching="1"] .au-pane-title { font-size: 13px; text-transform: none; letter-spacing: 0.01em; color: var(--au-muted); margin: 18px 0 8px; }
+.au-set[data-searching="1"][data-none="1"] .au-set-empty { display: block; }
+.au-set .settings-card[data-hide="1"], .au-set [data-hide="1"] { display: none !important; }
+.au-set .au-accent[data-on="1"] { box-shadow: 0 0 0 2px var(--au-bg1), 0 0 0 4px var(--chip); }
+
+.au-set .au-theme[data-on="1"], .au-set .au-tintopt[data-on="1"] { border-color: var(--au-accent); background: var(--au-soft); }
+
+.au-reset[hidden] { display: none; }
+
+/* =====================================================================
+   Liquid Glass
+   Style: html[data-au-style="glass"]  (Settings > Appearance > Style > Liquid Glass; works with every theme, mode and accent)
+   Icons: html[data-au-tint="glass"]   (Settings > Appearance > Icon tint > Liquid glass; the theme turns it on)
+   Strength: html[data-au-glass="light|medium|extra"]  (Settings > Appearance > Liquid glass strength)
+   Palette: the normal Accent colors. With no accent the glass uses its own blue/violet/pink mix;
+   with an accent, every blob, tint and glass tile is built from that one color.
+   The three strengths only change the variables below.
+   ===================================================================== */
+html, html[data-au-glass="medium"] {
+  --gl-blur: 16px; --gl-sat: 1.4; --gl-fill: 0.09; --gl-pop: 0.74;
+  --gl-shine: 0.34; --gl-edge: 0.3; --gl-tp: 82%; --gl-itp: 60%; --gl-shadow: 0.3;
+}
+html[data-au-glass="light"] {
+  --gl-blur: 8px; --gl-sat: 1.1; --gl-fill: 0.14; --gl-pop: 0.88;
+  --gl-shine: 0.16; --gl-edge: 0.18; --gl-tp: 94%; --gl-itp: 78%; --gl-shadow: 0.2;
+}
+html[data-au-glass="extra"] {
+  --gl-blur: 30px; --gl-sat: 1.9; --gl-fill: 0.045; --gl-pop: 0.55;
+  --gl-shine: 0.62; --gl-edge: 0.5; --gl-tp: 66%; --gl-itp: 44%; --gl-shadow: 0.38;
+}
+
+html[data-au-style="glass"] {
+  /* Liquid Glass is a style on top of any theme: only the surfaces change. Background, text and accent stay the theme's own. */
+  --au-side-a: rgba(255, 255, 255, calc(var(--gl-fill) + 0.03)); --au-side-b: rgba(255, 255, 255, var(--gl-fill));
+  --au-omni: rgba(255, 255, 255, calc(var(--gl-fill) + 0.02));
+  --au-surface: rgba(255, 255, 255, var(--gl-fill)); --au-surface-hi: rgba(255, 255, 255, calc(var(--gl-fill) + 0.08));
+  --au-input: color-mix(in srgb, var(--au-bg0) 55%, transparent); --au-overlay: color-mix(in srgb, var(--au-bg1) calc(var(--gl-pop) * 100%), transparent); --au-drawer: color-mix(in srgb, var(--au-bg1) calc(var(--gl-pop) * 100%), transparent);
+  --au-line: rgba(255, 255, 255, calc(var(--gl-edge) * 0.55)); --au-line-hi: rgba(255, 255, 255, calc(var(--gl-edge) + 0.2));
+  --au-hover: rgba(255, 255, 255, 0.1);
+}
+/* the picture behind the glass: soft color blobs the blur has something to bend */
+html[data-au-style="glass"] body, html[data-au-style="glass"] #au-home {
+  background:
+    radial-gradient(58% 48% at 12% 8%, color-mix(in srgb, var(--au-ra) 62%, transparent), transparent 72%),
+    radial-gradient(50% 44% at 88% 16%, color-mix(in srgb, var(--au-re) 55%, transparent), transparent 72%),
+    radial-gradient(56% 50% at 72% 98%, color-mix(in srgb, var(--au-rc) 50%, transparent), transparent 72%),
+    radial-gradient(46% 42% at 8% 92%, color-mix(in srgb, var(--au-rd) 48%, transparent), transparent 72%),
+    linear-gradient(160deg, var(--au-bg1), var(--au-bg0)) fixed;
+  background-attachment: fixed;
+}
+/* the glass panels: blur + saturate what is behind, a bright rim, and a soft shine across the top */
+/* A backdrop-filter on an element makes it the containing block of every position:fixed child it has. The toolbar holds the
+   Settings window and the music island (both position:fixed), so blurring the toolbar itself threw them out of place:
+   picking Liquid Glass shoved the whole Settings window upwards. The toolbar and tab panel get their blur from an underlay instead. */
+html[data-au-style="glass"] :is(.omnibar, #au-tabs) { isolation: isolate; }
+html[data-au-style="glass"] :is(.omnibar, #au-tabs)::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; pointer-events: none;
+  -webkit-backdrop-filter: blur(var(--gl-blur)) saturate(var(--gl-sat)); backdrop-filter: blur(var(--gl-blur)) saturate(var(--gl-sat));
+}
+html[data-au-style="glass"] :is(.au-tile, .au-bar, #au-drawer, .au-ac, #au-home .au-ac, .au-weather, #au-tabs-fab, #au-split-hint, .ag-top, .ag-pill, .au-set .settings-card, .au-set .au-set-side) {
+  -webkit-backdrop-filter: blur(var(--gl-blur)) saturate(var(--gl-sat)); backdrop-filter: blur(var(--gl-blur)) saturate(var(--gl-sat));
+}
+html[data-au-style="glass"] :is(.au-tile:not(.au-add), .au-bar, .au-weather, .au-set .settings-card) {
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, calc(var(--gl-shine) * 0.5)) 0%, rgba(255, 255, 255, 0) 42%),
+    color-mix(in srgb, var(--au-accent) 7%, rgba(255, 255, 255, var(--gl-fill)));
+  border: 1px solid var(--au-line);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, var(--gl-edge)), inset 0 -1px 0 rgba(255, 255, 255, calc(var(--gl-edge) * 0.3)), 0 10px 30px rgba(0, 0, 0, var(--gl-shadow));
+}
+html[data-au-style="glass"] .au-tile:not(.au-add):hover {
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, calc(var(--gl-shine) * 0.8)) 0%, rgba(255, 255, 255, 0) 46%),
+    color-mix(in srgb, var(--au-accent) 12%, rgba(255, 255, 255, calc(var(--gl-fill) + 0.06)));
+  border-color: var(--au-line-hi);
+}
+html[data-au-style="glass"] #au-tabs { background: linear-gradient(180deg, var(--au-side-a), var(--au-side-b)); box-shadow: inset -1px 0 0 rgba(255, 255, 255, calc(var(--gl-edge) * 0.6)); }
+html[data-au-style="glass"] .omnibar { box-shadow: inset 0 -1px 0 rgba(255, 255, 255, calc(var(--gl-edge) * 0.6)); }
+html[data-au-style="glass"] #au-tabs .tab-chip.tab-chip-active, html[data-au-style="glass"] #au-tabs .au-tabs-link.au-active {
+  background: color-mix(in srgb, var(--au-accent) 38%, rgba(255, 255, 255, 0.2)); color: #fff;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5), 0 4px 14px color-mix(in srgb, var(--au-accent) 30%, transparent);
+}
+html[data-au-style="glass"] #au-tabs .au-tabs-link.au-active i { color: #fff; }
+html[data-au-style="glass"] button.au-go { box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55), 0 6px 20px color-mix(in srgb, var(--au-accent) 40%, transparent); }
+html[data-au-style="glass"] .au-aurora { opacity: 0.55; }
+html[data-au-style="glass"] .au-set .au-tintopt, html[data-au-style="glass"] .au-set .au-theme { backdrop-filter: blur(6px); }
+
+/* ---------- liquid glass icons: a glass tile behind each site icon ---------- */
+html[data-au-tint="glass"] :is(#au-tabs .tab-chip-open img, .au-tile img, .au-sc img, .au-audio-ico img, .omnibar .tab-chip img)[data-au-ol] {
+  filter: none; object-fit: contain; box-sizing: border-box; border-radius: 27%;
+  border: 1px solid rgba(255, 255, 255, calc(var(--gl-edge) + 0.12));
+  --gl-top: color-mix(in srgb, var(--gl-c, var(--au-accent)) 55%, #fff);
+  background:
+    radial-gradient(130% 80% at 28% -8%, rgba(255, 255, 255, calc(var(--gl-shine) + 0.28)) 0%, rgba(255, 255, 255, 0) 58%),
+    linear-gradient(165deg,
+      color-mix(in srgb, var(--gl-top) var(--gl-itp), transparent) 0%,
+      color-mix(in srgb, var(--gl-c, var(--au-accent)) var(--gl-itp), transparent) 52%,
+      color-mix(in srgb, color-mix(in srgb, var(--gl-c, var(--au-accent)) 72%, #000) var(--gl-itp), transparent) 100%);
+  box-shadow:
+    inset 1.5px 1.5px 1px rgba(255, 255, 255, calc(var(--gl-edge) + 0.45)),
+    inset -1.5px -1.5px 1px rgba(255, 255, 255, calc(var(--gl-edge) * 0.5)),
+    inset 3px 4px 7px rgba(130, 220, 255, calc(var(--gl-edge) * 0.4)),
+    inset -3px -5px 8px color-mix(in srgb, var(--gl-c, var(--au-accent)) 55%, rgba(0, 0, 0, 0.25)),
+    0 6px 14px rgba(0, 0, 0, var(--gl-shadow)),
+    0 0 14px color-mix(in srgb, var(--gl-c, var(--au-accent)) 22%, transparent);
+  -webkit-backdrop-filter: blur(calc(var(--gl-blur) * 0.5)) saturate(var(--gl-sat)); backdrop-filter: blur(calc(var(--gl-blur) * 0.5)) saturate(var(--gl-sat));
+}
+html[data-au-tint="glass"] .au-tile img[data-au-ol] { width: 42px; height: 42px; padding: 9px; }
+html[data-au-tint="glass"] .au-sc img[data-au-ol] { padding: 4px; }
+html[data-au-tint="glass"] :is(#au-tabs .tab-chip-open img, .au-audio-ico img, .omnibar .tab-chip img)[data-au-ol] { padding: 2px; box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.5), 0 2px 4px rgba(0, 0, 0, 0.25); -webkit-backdrop-filter: none; backdrop-filter: none; }
+/* "Reduce motion" users and weak GPUs: fall back to plain translucency */
+@media (prefers-reduced-transparency: reduce) {
+  html[data-au-style="glass"] *, html[data-au-tint="glass"] * { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+}
+
+/* =====================================================================
+   Liquid Glass motion  (Settings > Appearance > Liquid glass strength > Glass animations)
+   Applies when the Liquid Glass theme or the glass icons are on, and Glass animations is On
+   (html[data-au-fx="on"]). By strength:
+     Light  - springy hover and press only
+     Medium - + a light that follows the cursor, panels that pop open, a gentle sheen on icons
+     Extra  - + a slowly drifting glow behind the glass and (on Chrome) a filter that bends what is behind it
+   The cursor light needs a few lines of script (the end of aurora-theme.js); everything else is CSS.
+   ===================================================================== */
+@property --gl-sx { syntax: "<percentage>"; inherits: true; initial-value: -160%; }
+@property --gl-sheen { syntax: "<number>"; inherits: true; initial-value: 0; }
+
+html[data-au-fx="on"]:is([data-au-style="glass"], [data-au-tint="glass"]) {
+  --gl-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+/* springy hover and press */
+html[data-au-fx="on"]:is([data-au-style="glass"], [data-au-tint="glass"]) :is(.au-tile, .au-sc, .au-theme, .au-tintopt, .au-accent, button.au-go, #au-tabs .tab-chip, #au-tabs .au-tabs-link, .ag-card, .ag-pill button, .ag-chip) {
+  transition: transform 0.5s var(--gl-spring), background 0.25s, border-color 0.25s, box-shadow 0.3s, opacity 0.2s;
+}
+html[data-au-fx="on"]:is([data-au-style="glass"], [data-au-tint="glass"]) :is(.au-tile:not(.au-add), .ag-card):hover { transform: translateY(-4px) scale(1.045); }
+html[data-au-fx="on"]:is([data-au-style="glass"], [data-au-tint="glass"]) :is(.au-tile, .au-sc, .au-theme, .au-tintopt, .au-accent, button.au-go, #au-tabs .tab-chip, #au-tabs .au-tabs-link, .ag-card, .ag-pill button, .ag-chip):active {
+  transform: scale(0.92); transition-duration: 0.12s;
+}
+/* the sheen that sweeps across a glass icon when you hover its tile */
+html[data-au-tint="glass"] :is(#au-tabs .tab-chip-open img, .au-tile img, .au-sc img, .au-audio-ico img, .omnibar .tab-chip img)[data-au-ol] {
+  background:
+    linear-gradient(115deg, transparent 38%, rgba(255, 255, 255, var(--gl-sheen)) 50%, transparent 62%) var(--gl-sx) 0 / 260% 100% no-repeat,
+    radial-gradient(130% 80% at 28% -8%, rgba(255, 255, 255, calc(var(--gl-shine) + 0.28)) 0%, rgba(255, 255, 255, 0) 58%),
+    linear-gradient(165deg,
+      color-mix(in srgb, var(--gl-top) var(--gl-itp), transparent) 0%,
+      color-mix(in srgb, var(--gl-c, var(--au-accent)) var(--gl-itp), transparent) 52%,
+      color-mix(in srgb, color-mix(in srgb, var(--gl-c, var(--au-accent)) 72%, #000) var(--gl-itp), transparent) 100%);
+}
+html[data-au-fx="on"][data-au-tint="glass"] :is(.au-tile, .au-sc, #au-tabs .tab-chip, .au-audio):hover img[data-au-ol] {
+  --gl-sx: 160%; --gl-sheen: calc(var(--gl-shine) + 0.12); transition: --gl-sx 0.9s ease, --gl-sheen 0.2s;
+}
+
+/* Clear liquid glass tiles (iOS 26 look): a see-through pane with a white glyph, a thin bright rim and a soft top shine.
+   No colored fill, just a faint wash of the tile's shade so a row of icons still reads as a set. */
+html[data-au-tint="glass"] :is(#au-tabs .tab-chip-open img, .au-tile img, .au-sc img, .au-audio-ico img, .omnibar .tab-chip img)[data-au-ol] {
+  border: 1px solid rgba(255, 255, 255, 0.34);
+  background:
+    linear-gradient(115deg, transparent 38%, rgba(255, 255, 255, var(--gl-sheen)) 50%, transparent 62%) var(--gl-sx) 0 / 260% 100% no-repeat,
+    radial-gradient(120% 70% at 30% -10%, rgba(255, 255, 255, 0.42) 0%, rgba(255, 255, 255, 0) 60%),
+    linear-gradient(160deg, rgba(255, 255, 255, 0.20) 0%, rgba(255, 255, 255, 0.05) 48%, rgba(255, 255, 255, 0.11) 100%),
+    color-mix(in srgb, var(--gl-c, var(--au-accent)) 9%, transparent);
+  box-shadow:
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.65),
+    inset 0 -1.5px 1px rgba(255, 255, 255, 0.18),
+    inset 0 0 12px rgba(255, 255, 255, 0.10),
+    0 6px 16px rgba(0, 0, 0, 0.22);
+  -webkit-backdrop-filter: blur(10px) saturate(1.6) brightness(1.08); backdrop-filter: blur(10px) saturate(1.6) brightness(1.08);
+}
+html[data-au-tint="glass"] :is(#au-tabs .tab-chip-open img, .au-audio-ico img, .omnibar .tab-chip img)[data-au-ol] {
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.55), 0 2px 4px rgba(0, 0, 0, 0.2); -webkit-backdrop-filter: none; backdrop-filter: none;
+}
+
+/* Medium and Extra: a light that follows the cursor, and panels that pop open */
+html[data-au-fx="on"][data-au-style="glass"]:is([data-au-glass="medium"], [data-au-glass="extra"]) :is(.au-tile:not(.au-add), .au-bar, .au-weather, .au-set .settings-card):hover {
+  background:
+    radial-gradient(190px circle at var(--mx, 50%) var(--my, 0%), rgba(255, 255, 255, calc(var(--gl-shine) * 0.95)), rgba(255, 255, 255, 0) 65%),
+    linear-gradient(135deg, rgba(255, 255, 255, calc(var(--gl-shine) * 0.5)) 0%, rgba(255, 255, 255, 0) 42%),
+    color-mix(in srgb, var(--au-accent) 10%, rgba(255, 255, 255, calc(var(--gl-fill) + 0.04)));
+}
+html[data-au-fx="on"][data-au-style="glass"]:is([data-au-glass="medium"], [data-au-glass="extra"]) .au-bar:focus-within {
+  background:
+    radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, calc(var(--gl-shine) * 0.7)), rgba(255, 255, 255, 0) 65%),
+    color-mix(in srgb, var(--au-accent) 10%, rgba(255, 255, 255, calc(var(--gl-fill) + 0.04)));
+}
+@keyframes gl-in { from { opacity: 0; transform: scale(0.93) translateY(10px); filter: blur(8px); } to { opacity: 1; transform: none; filter: blur(0); } }
+@keyframes gl-pulse { 0% { transform: scale(0.9); } 60% { transform: scale(1.05); } 100% { transform: scale(1); } }
+html[data-au-fx="on"][data-au-style="glass"]:is([data-au-glass="medium"], [data-au-glass="extra"]) {
+  & #au-tabs .tab-chip.tab-chip-active, & #au-tabs .au-tabs-link.au-active { animation: gl-pulse 0.5s var(--gl-spring); }
+  & #au-drawer { transition: transform 0.6s var(--gl-spring), visibility 0.6s; }
+  & .auh-pop:not(.auh-open) { transform: scale(0.9) translateY(-8px); filter: blur(6px); }
+  & .auh-pop.auh-open { filter: blur(0); transition: opacity 0.25s ease, transform 0.55s var(--gl-spring), filter 0.3s ease; }
+  & .au-ac { animation: gl-in 0.3s var(--gl-spring); }
+}
+
+/* Extra: a slowly drifting glow behind the glass, and the bend-what-is-behind filter on Chrome */
+@keyframes gl-drift { from { background-position: 0% 0%; } to { background-position: 100% 100%; } }
+html[data-au-fx="on"][data-au-style="glass"][data-au-glass="extra"] :is(body, #au-home) { background-size: 170% 170%; animation: gl-drift 28s ease-in-out infinite alternate; }
+html[data-au-fx="on"][data-au-style="glass"][data-au-glass="medium"] :is(body, #au-home) { background-size: 150% 150%; animation: gl-drift 60s ease-in-out infinite alternate; }
+html[data-au-refract="1"][data-au-fx="on"][data-au-style="glass"][data-au-glass="extra"] :is(.au-tile:not(.au-add), .au-bar, .au-weather):not(#au-x) {
+  /* (:not(#au-x) only raises the weight so this beats the id-based panel rule above) */
+  backdrop-filter: blur(30px) saturate(1.9) url(#au-gl-refract);
+}
+/* devices that ask for less motion get the still glass */
+@media (prefers-reduced-motion: reduce) {
+  html[data-au-fx] :is(body, #au-home, .au-set, .au-ac, #au-tabs .tab-chip, #au-tabs .au-tabs-link) { animation: none !important; }
+  html[data-au-fx] * { transition-duration: 0.01ms !important; }
+}
+
+/* ---------- liquid glass slide: one pill that glides between the tab panel entries (script: end of aurora-theme.js) ---------- */
+#au-gl-slide {
+  position: absolute; z-index: -1; pointer-events: none; opacity: 0;
+  transition: top 0.55s cubic-bezier(0.3, 1.35, 0.5, 1), bottom 0.55s cubic-bezier(0.3, 1.35, 0.5, 1), left 0.5s cubic-bezier(0.3, 1.35, 0.5, 1), right 0.5s cubic-bezier(0.3, 1.35, 0.5, 1), opacity 0.2s;
+  background:
+    radial-gradient(120% 90% at 25% -10%, rgba(255, 255, 255, calc(var(--gl-shine) + 0.2)), rgba(255, 255, 255, 0) 60%),
+    color-mix(in srgb, var(--au-accent) 42%, rgba(255, 255, 255, 0.16));
+  border: 1px solid rgba(255, 255, 255, calc(var(--gl-edge) + 0.15));
+  box-shadow: inset 0 1.5px 1px rgba(255, 255, 255, calc(var(--gl-edge) + 0.35)), inset 0 -3px 6px rgba(0, 0, 0, 0.16), 0 6px 18px color-mix(in srgb, var(--au-accent) 35%, transparent);
+  -webkit-backdrop-filter: blur(calc(var(--gl-blur) * 0.6)) saturate(var(--gl-sat)); backdrop-filter: blur(calc(var(--gl-blur) * 0.6)) saturate(var(--gl-sat));
+}
+/* the droplet: moving down, the bottom edge leads and the top trails; moving up, the other way round */
+#au-gl-slide.au-down { transition: top 0.78s cubic-bezier(0.22, 0.9, 0.3, 1), bottom 0.4s cubic-bezier(0.3, 1.5, 0.5, 1), left 0.5s cubic-bezier(0.3, 1.35, 0.5, 1), right 0.5s cubic-bezier(0.3, 1.35, 0.5, 1), opacity 0.2s; }
+#au-gl-slide.au-up { transition: top 0.4s cubic-bezier(0.3, 1.5, 0.5, 1), bottom 0.78s cubic-bezier(0.22, 0.9, 0.3, 1), left 0.5s cubic-bezier(0.3, 1.35, 0.5, 1), right 0.5s cubic-bezier(0.3, 1.35, 0.5, 1), opacity 0.2s; }
+@keyframes gl-jelly { 0% { scale: 1 1; } 28% { scale: 1.07 0.88; } 55% { scale: 0.97 1.06; } 78% { scale: 1.015 0.99; } 100% { scale: 1 1; } }
+#au-gl-slide.au-jelly { animation: gl-jelly 0.5s ease-out; }
+/* while the pill is there, the entries do not draw their own highlight */
+html[data-au-slide="1"][data-au-style="glass"] #au-tabs :is(.tab-chip.tab-chip-active, .au-tabs-link.au-active, .au-dock button.au-active) {
+  background: transparent; box-shadow: none; animation: none; color: #fff;
+}
+html[data-au-slide="1"][data-au-style="glass"] #au-tabs .au-dock button.au-active { color: #fff; }
+html[data-au-slide="1"][data-au-style="glass"] #au-tabs :is(.au-tabs-link.au-active, .au-dock button.au-active) :is(i, svg) { color: #fff; }
+@media (prefers-reduced-motion: reduce) { #au-gl-slide { transition: none; animation: none; } }
+
+/* =====================================================================
+   Liquid Glass, clear edge look (from the reference clips: almost-clear glass that is only really there at the edge)
+   - panels, tiles and the pill get a thin bright rim with a faint cool/warm fringe (Medium and Extra)
+   - toggles are a glass bead that stretches while pressed
+   - menus and pop-ups grow out of the button that opened them (script: end of aurora-theme.js)
+   ===================================================================== */
+html[data-au-style="glass"]:is([data-au-glass="medium"], [data-au-glass="extra"]) :is(.au-tile:not(.au-add), .au-bar, .au-weather, .au-set .settings-card, #au-gl-slide, .auh-pop, #au-drawer) {
+  box-shadow:
+    inset 1.5px 1.5px 0 rgba(255, 255, 255, calc(var(--gl-edge) + 0.15)),
+    inset -1.5px -1.5px 0 rgba(255, 255, 255, calc(var(--gl-edge) * 0.55)),
+    inset 3px 3px 5px rgba(120, 210, 255, calc(var(--gl-edge) * 0.35)),
+    inset -3px -3px 5px rgba(255, 130, 210, calc(var(--gl-edge) * 0.28)),
+    0 10px 30px rgba(0, 0, 0, var(--gl-shadow));
+}
+html[data-au-glass="extra"][data-au-style="glass"] :is(.au-tile:not(.au-add), .au-bar, .au-weather, .au-set .settings-card) { border-color: rgba(255, 255, 255, 0.42); }
+
+/* glass bead toggles (Settings and Home settings) */
+html[data-au-style="glass"] .au-set .switch, html[data-au-style="glass"] .auh-sw {
+  background: rgba(255, 255, 255, 0.1); border: 1px solid rgba(255, 255, 255, calc(var(--gl-edge) + 0.05));
+  box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.3), inset 0 -1px 0 rgba(255, 255, 255, 0.12);
+  -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+}
+html[data-au-style="glass"] .au-set .switch:checked, html[data-au-style="glass"] .auh-sw[aria-checked="true"] {
+  background: linear-gradient(135deg, color-mix(in srgb, var(--au-accent) 75%, #fff), var(--au-accent));
+  box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.18), 0 0 14px color-mix(in srgb, var(--au-accent) 45%, transparent);
+}
+html[data-au-style="glass"] .au-set .switch::after, html[data-au-style="glass"] .auh-sw i {
+  background: radial-gradient(120% 120% at 30% 15%, rgba(255, 255, 255, 0.98), rgba(235, 245, 255, 0.78) 55%, rgba(200, 225, 255, 0.55));
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  box-shadow: inset 0 -2px 3px rgba(80, 120, 190, 0.28), inset 0 2px 2px rgba(255, 255, 255, 0.9), 0 3px 8px rgba(0, 0, 0, 0.35);
+}
+html[data-au-fx="on"][data-au-style="glass"] .au-set .switch::after { transition: transform 0.5s var(--gl-spring), width 0.2s ease, background 0.2s; }
+html[data-au-fx="on"][data-au-style="glass"] .au-set .switch:active::after { width: 26px; }
+html[data-au-fx="on"][data-au-style="glass"] .au-set .switch:checked:active::after { transform: translateX(10px); }
+html[data-au-fx="on"][data-au-style="glass"] .auh-sw i { transition: translate 0.5s var(--gl-spring), width 0.2s ease; }
+html[data-au-fx="on"][data-au-style="glass"] .auh-sw:active i { width: 28px; }
+html[data-au-fx="on"][data-au-style="glass"] .auh-sw[aria-checked="true"]:active i { translate: 10px 0; }
+
+/* menus grow out of their button like a bubble */
+html[data-au-fx="on"][data-au-style="glass"]:is([data-au-glass="medium"], [data-au-glass="extra"]) .auh-pop:not(.auh-open) { transform: scale(0.5); filter: blur(8px); }
+html[data-au-fx="on"][data-au-style="glass"]:is([data-au-glass="medium"], [data-au-glass="extra"]) .auh-pop.auh-open { transition: opacity 0.25s ease, transform 0.6s cubic-bezier(0.34, 1.7, 0.5, 1), filter 0.3s ease; }
+
+/* =====================================================================
+   Liquid Glass, shortcuts, audio chip and Music (like Apple's: see-through, a bright specular rim,
+   a curved gloss across the top, a cool/warm fringe on the edges, and a soft glow of the accent)
+   ===================================================================== */
+html[data-au-style="glass"] :is(#au-tabs .au-sc, .au-sc, #au-tabs .au-dock button, .au-audio, .au-ext-bar, #au-tabs .au-tabs-link) {
+  -webkit-backdrop-filter: blur(var(--gl-blur)) saturate(var(--gl-sat)); backdrop-filter: blur(var(--gl-blur)) saturate(var(--gl-sat));
+}
+html[data-au-style="glass"] :is(#au-tabs .au-sc, .au-sc) {
+  position: relative; overflow: hidden; isolation: isolate;
+  background:
+    radial-gradient(120% 85% at 22% -14%, rgba(255, 255, 255, calc(var(--gl-shine) + 0.2)) 0%, rgba(255, 255, 255, 0) 56%),
+    linear-gradient(160deg, rgba(255, 255, 255, calc(var(--gl-fill) + 0.1)) 0%, rgba(255, 255, 255, calc(var(--gl-fill) * 0.45)) 55%, color-mix(in srgb, var(--au-accent) 16%, transparent) 100%);
+  border: 1px solid rgba(255, 255, 255, calc(var(--gl-edge) + 0.06));
+  box-shadow:
+    inset 1.5px 1.5px 0 rgba(255, 255, 255, calc(var(--gl-edge) + 0.3)),
+    inset -1px -1px 0 rgba(255, 255, 255, calc(var(--gl-edge) * 0.5)),
+    inset 3px 4px 7px rgba(130, 220, 255, calc(var(--gl-edge) * 0.34)),
+    inset -3px -5px 8px rgba(255, 130, 210, calc(var(--gl-edge) * 0.26)),
+    0 8px 18px rgba(0, 0, 0, var(--gl-shadow));
+}
+/* the curved gloss on the top half of the slab */
+html[data-au-style="glass"] :is(#au-tabs .au-sc, .au-sc)::before {
+  content: ""; position: absolute; z-index: -1; inset: 1px 1px 54% 1px; border-radius: inherit; pointer-events: none;
+  background: linear-gradient(180deg, rgba(255, 255, 255, calc(var(--gl-shine) * 0.7)), rgba(255, 255, 255, 0));
+  border-bottom-left-radius: 60% 40%; border-bottom-right-radius: 60% 40%;
+}
+html[data-au-style="glass"] :is(#au-tabs .au-sc, .au-sc):hover {
+  background:
+    radial-gradient(120% 85% at 22% -14%, rgba(255, 255, 255, calc(var(--gl-shine) + 0.38)) 0%, rgba(255, 255, 255, 0) 60%),
+    linear-gradient(160deg, rgba(255, 255, 255, calc(var(--gl-fill) + 0.18)) 0%, rgba(255, 255, 255, calc(var(--gl-fill) * 0.7)) 55%, color-mix(in srgb, var(--au-accent) 26%, transparent) 100%);
+  border-color: var(--au-line-hi);
+}
+html[data-au-style="glass"] .au-sc-add { color: var(--au-text); }
+html[data-au-fx="on"][data-au-style="glass"] :is(#au-tabs .au-sc, .au-sc):hover { transform: translateY(-2px) scale(1.07); }
+
+/* audio chip: a glass capsule; it glows with the accent while something plays */
+html[data-au-style="glass"] .au-audio {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, calc(var(--gl-shine) * 0.55)) 0%, rgba(255, 255, 255, 0) 55%),
+    color-mix(in srgb, var(--au-accent) 6%, rgba(255, 255, 255, var(--gl-fill)));
+  border: 1px solid rgba(255, 255, 255, calc(var(--gl-edge) + 0.05)); color: var(--au-text);
+  box-shadow:
+    inset 1.5px 1.5px 0 rgba(255, 255, 255, calc(var(--gl-edge) + 0.25)),
+    inset -1px -1px 0 rgba(255, 255, 255, calc(var(--gl-edge) * 0.5)),
+    inset 3px 3px 6px rgba(130, 220, 255, calc(var(--gl-edge) * 0.3)),
+    inset -3px -3px 6px rgba(255, 130, 210, calc(var(--gl-edge) * 0.22)),
+    0 8px 22px rgba(0, 0, 0, var(--gl-shadow));
+}
+html[data-au-style="glass"] .au-audio.au-playing {
+  border-color: color-mix(in srgb, var(--au-accent) 60%, rgba(255, 255, 255, 0.5)); color: #fff;
+  box-shadow:
+    inset 1.5px 1.5px 0 rgba(255, 255, 255, calc(var(--gl-edge) + 0.3)),
+    inset -1px -1px 0 rgba(255, 255, 255, calc(var(--gl-edge) * 0.5)),
+    inset 3px 3px 6px rgba(130, 220, 255, calc(var(--gl-edge) * 0.3)),
+    0 8px 22px rgba(0, 0, 0, var(--gl-shadow)),
+    0 0 20px color-mix(in srgb, var(--au-accent) 38%, transparent);
+}
+html[data-au-style="glass"] .au-audio .au-audio-mute:hover { background: rgba(255, 255, 255, 0.16); }
+html[data-au-fx="on"][data-au-style="glass"] .au-audio { transition: transform 0.5s var(--gl-spring), box-shadow 0.3s, border-color 0.25s; }
+html[data-au-fx="on"][data-au-style="glass"] .au-audio:hover { transform: translateY(-1px) scale(1.03); }
+html[data-au-fx="on"][data-au-style="glass"] .au-audio:active { transform: scale(0.95); }
+
+/* Music page: glass panels over the blobs (the bar, the sidebar, menus, the queue and equalizer cards) */
+html[data-au-style="glass"] #au-music { background: transparent; }
+html[data-au-style="glass"] #au-music :is(.cm-side, .cm-bar, .cm-menu, .cm-toast, .cm-qpane, .cm-eqpane, .cm-select) {
+  -webkit-backdrop-filter: blur(calc(var(--gl-blur) * 1.4)) saturate(var(--gl-sat)); backdrop-filter: blur(calc(var(--gl-blur) * 1.4)) saturate(var(--gl-sat));
+}
+html[data-au-style="glass"] #au-music .cm-side { background: linear-gradient(180deg, rgba(255, 255, 255, calc(var(--gl-fill) + 0.04)), rgba(255, 255, 255, calc(var(--gl-fill) * 0.6))); box-shadow: inset -1px 0 0 rgba(255, 255, 255, calc(var(--gl-edge) * 0.6)); }
+html[data-au-style="glass"] #au-music .cm-bar {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, calc(var(--gl-shine) * 0.55)) 0%, rgba(255, 255, 255, 0) 60%),
+    rgba(255, 255, 255, calc(var(--gl-fill) + 0.02));
+  border-top: 1px solid rgba(255, 255, 255, calc(var(--gl-edge) + 0.1));
+  box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, calc(var(--gl-edge) + 0.2)), inset 0 3px 6px rgba(130, 220, 255, calc(var(--gl-edge) * 0.25)), 0 -10px 30px rgba(0, 0, 0, var(--gl-shadow));
+}
+html[data-au-style="glass"] #au-music :is(.cm-card:hover, .cm-row:hover, .cm-pill, .cm-ftabs button, .cm-nav button.cm-on) {
+  background: linear-gradient(160deg, rgba(255, 255, 255, calc(var(--gl-fill) + 0.16)), rgba(255, 255, 255, calc(var(--gl-fill) + 0.04)));
+  box-shadow: inset 1px 1px 0 rgba(255, 255, 255, calc(var(--gl-edge) + 0.2)), inset -1px -1px 0 rgba(255, 255, 255, calc(var(--gl-edge) * 0.4));
+}
+html[data-au-style="glass"] #au-music .cm-pill.cm-hot, html[data-au-style="glass"] #au-music .cm-ftabs button.cm-on {
+  background: linear-gradient(160deg, color-mix(in srgb, var(--au-accent) 80%, #fff), var(--au-accent));
+  box-shadow: inset 1px 1.5px 0 rgba(255, 255, 255, 0.65), 0 6px 18px color-mix(in srgb, var(--au-accent) 45%, transparent);
+}
+html[data-au-style="glass"] #au-music .cm-pp {
+  background: radial-gradient(120% 120% at 30% 15%, rgba(255, 255, 255, 0.98), rgba(225, 240, 255, 0.78) 60%, rgba(190, 220, 255, 0.6));
+  box-shadow: inset 0 -3px 5px rgba(80, 120, 190, 0.25), inset 0 2px 2px rgba(255, 255, 255, 0.9), 0 6px 18px rgba(0, 0, 0, 0.35);
+}
+html[data-au-style="glass"] #au-music .cm-cimg, html[data-au-style="glass"] #au-music .cm-himg, html[data-au-style="glass"] #au-music .cm-fimg {
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, calc(var(--gl-edge) * 0.7)), 0 12px 30px rgba(0, 0, 0, var(--gl-shadow));
+}
+html[data-au-style="glass"] #au-music .cm-qpane, html[data-au-style="glass"] #au-music .cm-eqpane {
+  background: rgba(255, 255, 255, calc(var(--gl-fill) * 0.8));
+  border-color: rgba(255, 255, 255, calc(var(--gl-edge) + 0.05));
+  box-shadow: inset 1.5px 1.5px 0 rgba(255, 255, 255, calc(var(--gl-edge) + 0.15)), inset -1px -1px 0 rgba(255, 255, 255, calc(var(--gl-edge) * 0.45));
+}
+
+/* ---------- Cursor picker (Settings > Appearance > Cursor) ----------
+   Previews play live: the pictures are animated .webp files and keep moving. Found by data-* attributes (the build renames classes). */
+.au-set .au-tintopt[data-cursor] { align-items: center; text-align: center; }
+.au-set .au-tintopt[data-cursor] small { text-align: center; }
+[data-cur-box] {
+  position: relative; display: flex; align-items: center; justify-content: center;
+  width: 100%; height: 76px; border-radius: 10px; overflow: hidden;
+  background: color-mix(in srgb, var(--au-text) 6%, transparent);
+  background-image: radial-gradient(circle at 50% 120%, color-mix(in srgb, var(--au-accent) 22%, transparent), transparent 70%);
+}
+[data-cur-box] img[data-cur-prev] { height: 64px; width: 64px; display: block; pointer-events: none; user-select: none; }
+[data-cur-box] [data-cur-arrow] { width: 34px; height: 34px; filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.4)); }
+.au-set .au-tintopt:hover [data-cur-box] img[data-cur-prev] { transform: scale(1.08); transition: transform 0.15s; }
+.au-cur-pad { display: grid; grid-template-columns: repeat(auto-fit, minmax(92px, 1fr)); gap: 8px; }
+[data-cur-zone] {
+  display: flex; align-items: center; justify-content: center; min-height: 58px; border-radius: 10px; font-size: 12.5px; font-weight: 600;
+  color: var(--au-muted); border: 1px dashed var(--au-line-hi); background: var(--au-hover); user-select: none;
+  transition: background 0.15s, color 0.15s, border-color 0.15s;
+}
+[data-cur-zone]:hover { color: var(--au-text); border-color: var(--au-accent); background: var(--au-soft); }
+
+/* =====================================================================
+   Settings in the Ivy style: card-like sidebar rows (icon tile + title + hint), big section title, grouped rows
+   ===================================================================== */
+.settings-content.au-set { grid-template-columns: 276px minmax(0, 1fr); border-radius: 26px; }
+.au-set-side { padding: 22px 16px 16px; gap: 14px; background: color-mix(in srgb, var(--au-bg0) 42%, transparent); }
+.au-set-head { display: flex; align-items: center; gap: 12px; padding: 0 4px; }
+.au-set-logo { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 13px; background: var(--au-soft); color: var(--au-accent); flex: none; }
+.au-set-logo svg { width: 22px; height: 22px; }
+.au-set-title { margin: 0; font-size: 24px; }
+.au-set-search { height: 42px; border-radius: 14px; }
+.au-set-nav { gap: 6px; padding-right: 2px; }
+.au-set-nav button { gap: 12px; padding: 9px 10px; border-radius: 16px; color: var(--au-text); align-items: center; border: 1px solid transparent; }
+.au-set-nav button .au-nav-ic { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 12px; background: var(--au-surface-hi); color: var(--au-muted); flex: none; transition: background 0.15s, color 0.15s; }
+.au-set-nav button .au-nav-ic svg { width: 19px; height: 19px; }
+.au-set-nav button .au-nav-tx { display: flex; flex-direction: column; min-width: 0; line-height: 1.2; }
+.au-set-nav button .au-nav-tx b { font-weight: 700; font-size: 14.5px; }
+.au-set-nav button .au-nav-tx small { font-size: 12px; font-weight: 500; color: var(--au-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.au-set-nav button:hover { background: var(--au-hover); color: var(--au-text); }
+.au-set-nav button.is-active { background: var(--au-soft); color: var(--au-text); border-color: color-mix(in srgb, var(--au-accent) 35%, transparent); }
+.au-set-nav button.is-active .au-nav-ic { background: var(--au-accent); color: var(--au-accent-ink); }
+.au-set-main { padding-top: 30px; }
+.au-pane { max-width: 760px; }
+.au-pane-title { font-size: 30px; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 20px; }
+.au-set .settings-card, .au-set .au-card { border-radius: 20px; padding: 18px 20px; }
+.au-set .cseltitle { font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--au-muted); }
+.au-set .close-settings-btn { border-radius: 50%; }
+@media (max-width: 760px) {
+  .settings-content.au-set { grid-template-columns: minmax(0, 1fr); }
+  .au-set-nav button .au-nav-tx small { display: none; }
+  .au-set-nav button { padding: 5px 12px 5px 6px; gap: 8px; border-radius: 999px; }
+  .au-set-nav button .au-nav-ic { width: 30px; height: 30px; border-radius: 50%; }
+  .au-set-nav button .au-nav-ic svg { width: 16px; height: 16px; }
+  .au-set-logo { width: 32px; height: 32px; border-radius: 10px; }
+  .au-set-title { font-size: 20px; }
+  .au-pane-title { font-size: 24px; }
+  .settings-content.au-set { border-radius: 22px; }
+}
+
+/* Light-tone themes: keep launcher glyphs readable */
+html[data-au-tone="light"] .auh-gl { color: color-mix(in srgb, var(--au-accent) 55%, #17212c); }
+
+/* Light mode: deepen the wordmark gradient so it reads on a pale background */
+html[data-au-tone="light"] #au-home:not([data-wall]) .au-fill, html[data-au-tone="light"] #au-home[data-wall="theme"] .au-fill { filter: saturate(1.25) brightness(0.8); }
+
+/* ---------- Font styles for the clock: [data-cf] sets custom props (the home clock, the Settings preview and each font chip read them) ---------- */
+[data-cf] { --cf-style: normal; --cf-ls: -0.02em; --cf-stroke: 0px; --cf-fill: currentColor; --cf-glow: initial; --cf-wd: 0; --cf-family: "Plus Jakarta Sans", "Rethink Sans", "Figtree", system-ui, sans-serif; }
+[data-cf="system"] { --cf-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif; --cf-ls: -0.04em; }
+[data-cf="italic"] { --cf-style: italic; }
+[data-cf="serif"] { --cf-family: Georgia, "Times New Roman", Times, serif; --cf-ls: -0.03em; }
+[data-cf="mono"] { --cf-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; --cf-ls: -0.07em; }
+[data-cf="airy"] { --cf-ls: 0.1em; --cf-wd: -450; }
+[data-cf="outline"] { --cf-stroke: 0.035em; --cf-fill: transparent; }
+[data-cf="double"] { --cf-stroke: 0.028em; --cf-fill: transparent; --cf-glow: 0.055em 0.055em 0 currentColor; }
+[data-cf="neon"] { --cf-wd: -100; --cf-glow: 0 0 0.05em currentColor, 0 0 0.22em currentColor, 0 0 0.55em currentColor; }
+[data-cf="melt"] { --cf-family: "CC2010", "Plus Jakarta Sans", system-ui, sans-serif; --cf-ls: 0.02em; }
+html[data-cfm="0"] [data-cf="melt"], html[data-cf="melt"][data-cfm="0"] { --cf-family: "CC1979", "Plus Jakarta Sans", system-ui, sans-serif; }
+[data-cf="stencil"] { --cf-wd: 400; --cf-ls: 0.01em; }
+[data-cf="dots"] { --cf-wd: 400; --cf-ls: 0.03em; }
+html[data-cfm="2"] [data-cf="melt"], html[data-cf="melt"][data-cfm="2"] { --cf-family: "CC2030", "Plus Jakarta Sans", system-ui, sans-serif; }
+html[data-cfm="3"] [data-cf="melt"], html[data-cf="melt"][data-cfm="3"] { --cf-family: "CC2050", "Plus Jakarta Sans", system-ui, sans-serif; }
+
+/* ---------- Settings > Widgets & Clock ---------- */
+.au-wprev {
+  display: grid; place-items: center; gap: 6px; min-height: 150px; padding: 22px 16px; border-radius: 18px; border: 1px solid var(--au-line);
+  background: radial-gradient(120% 140% at 15% 0%, color-mix(in srgb, var(--au-ra) 40%, transparent), transparent 60%), radial-gradient(120% 140% at 100% 100%, color-mix(in srgb, var(--au-rc) 38%, transparent), transparent 60%), var(--au-bg1);
+  color: var(--au-text); overflow: hidden; text-align: center;
+}
+html[data-wd-col="solid"] .au-wprev { color: var(--cf-color); }
+.au-wpt { display: flex; align-items: baseline; justify-content: center; gap: 0.06em; font-family: var(--cf-family); font-style: var(--cf-style); font-weight: calc(var(--cf-w, 800) + var(--cf-wd, 0)); font-size: calc(54px * var(--cf-size, 1)); line-height: 1; letter-spacing: var(--cf-ls); font-variant-numeric: tabular-nums; white-space: nowrap; -webkit-text-stroke: var(--cf-stroke) currentColor; -webkit-text-fill-color: var(--cf-fill); text-shadow: var(--cf-glow, none); }
+.au-wpc { color: var(--au-accent); } html[data-wd-col="solid"] .au-wpc { color: inherit; }
+.au-wpa { font-size: 0.26em; margin-left: 0.4em; font-weight: 700; letter-spacing: 0; opacity: 0.85; -webkit-text-stroke: 0; -webkit-text-fill-color: currentColor; text-shadow: none; }
+.au-wps { display: none; } html[data-wd-secs="1"] .au-wps { display: inline; }
+html[data-wd-fmt="24"] .au-wpa, html[data-wd-ap="0"] .au-wpa, html[data-wd-date="0"] .au-wpd { display: none; }
+.au-wpd { font-family: var(--cf-family); font-style: var(--cf-style); font-size: 14px; font-weight: 600; opacity: 0.9; }
+html[data-wd-col="grad"] .au-wprev :is(.au-wpt, .au-wpd), html[data-wd-col="rainbow"] .au-wprev :is(.au-wpt, .au-wpd) { background-image: var(--grad); background-size: 300% 100%; -webkit-background-clip: text; background-clip: text; animation: au-flow 9s linear infinite; }
+html[data-wd-col="rainbow"] .au-wprev :is(.au-wpt, .au-wpd) { background-image: linear-gradient(90deg, #ff5d73, #ffb36b, #ffe66b, #6bffa8, #6bd5ff, #a98bff, #ff6bd5, #ff5d73); background-size: 200% 100%; }
+html[data-wd-col="grad"] .au-wprev *, html[data-wd-col="rainbow"] .au-wprev * { -webkit-text-fill-color: transparent !important; text-shadow: none !important; }
+.au-wcard { display: grid; gap: 16px; }
+.au-wcard > * { min-width: 0; }
+.au-wfonts { display: flex; gap: 8px; overflow-x: auto; padding: 4px 2px 8px; scroll-snap-type: x proximity; -webkit-overflow-scrolling: touch; }
+.au-set .au-wfont { flex: 0 0 auto; scroll-snap-align: start; display: grid; justify-items: center; gap: 4px; width: 74px; padding: 10px 6px 8px; border-radius: 14px; border: 1px solid var(--au-line); background: var(--au-hover); color: var(--au-text); cursor: pointer; font: inherit; }
+.au-set .au-wfont small { font: 600 10.5px/1 var(--au-ui, inherit); opacity: 0.7; }
+.au-wfn { font-family: var(--cf-family); font-style: var(--cf-style); font-weight: calc(var(--cf-w, 800) + var(--cf-wd, 0)); font-size: 28px; line-height: 1.1; letter-spacing: var(--cf-ls); -webkit-text-stroke: var(--cf-stroke) currentColor; -webkit-text-fill-color: var(--cf-fill); text-shadow: var(--cf-glow, none); }
+.au-set .au-wfont.is-on { border-color: var(--au-accent); background: var(--au-soft, var(--au-hover)); box-shadow: 0 0 0 1px var(--au-accent) inset; }
+.au-wrow { display: flex; align-items: center; justify-content: space-between; gap: 14px; }
+.au-wlab { display: grid; gap: 2px; font-size: 13.5px; font-weight: 650; min-width: 0; }
+.au-wlab small { font-size: 11.5px; font-weight: 500; color: var(--au-muted); }
+.au-wrange { flex: 0 1 52%; min-width: 120px; accent-color: var(--au-accent); }
+.au-wrow-opts { align-items: flex-start; }
+.au-wopts { display: flex; flex-wrap: wrap; gap: 6px; justify-content: flex-end; }
+.au-set .au-wopt { flex-direction: row; align-items: center; padding: 7px 12px; border-radius: 999px; }
+.au-wcolors { display: flex; flex-wrap: wrap; gap: 9px; padding-top: 4px; }
+.au-set .au-wsw { width: 30px; height: 30px; border-radius: 50%; border: 2px solid var(--au-line-hi); background: var(--sw); cursor: pointer; padding: 0; position: relative; display: block; }
+.au-set .au-wsw.is-on { outline: 2px solid var(--au-accent); outline-offset: 2px; }
+.au-set .au-wsw-pick { background: conic-gradient(#ff5d73, #ffe66b, #6bffa8, #6bd5ff, #a98bff, #ff5d73); overflow: hidden; }
+.au-set .au-wsw-pick input { position: absolute; inset: -6px; width: 44px; height: 44px; opacity: 0; cursor: pointer; }
+@media (max-width: 560px) { .au-wrow { flex-wrap: wrap; } .au-wrange { flex-basis: 100%; } .au-wopts { justify-content: flex-start; } }
+.au-wopts-l { justify-content: flex-start; margin-top: 8px; }
+.au-wpw { display: grid; gap: 6px; justify-items: center; }
+
+/* ================= search engine picker (aurora-engine.js) ================= */
+.au-eng-native { display: none !important; }
+.au-eng { position: relative; width: 100%; }
+.au-eng-chipwrap { width: auto; flex: none; }
+.au-eng-cap { margin: 0 0 8px; font-size: 12.5px; color: var(--au-muted, rgba(255, 255, 255, 0.6)); }
+.au-eng-btn { display: flex; align-items: center; gap: 10px; width: 100%; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--au-line-hi, rgba(255, 255, 255, 0.14)); background: var(--au-bg0, rgba(255, 255, 255, 0.05)); color: var(--au-text, #fff); font: inherit; font-size: 15px; text-align: left; cursor: pointer; transition: border-color 0.15s, background 0.15s; }
+.au-eng-btn:hover { border-color: color-mix(in srgb, var(--au-accent, #34d399) 55%, transparent); }
+.au-eng-btn.au-eng-open { border-color: var(--au-accent, #34d399); }
+.au-eng-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.au-eng-caret { display: grid; opacity: 0.7; transition: transform 0.18s; }
+.au-eng-open .au-eng-caret { transform: rotate(180deg); }
+.au-eng-chip { width: auto; height: 34px; margin: 0 6px 0 0; padding: 0 8px 0 7px; gap: 6px; border: 0; border-radius: 10px; background: var(--au-hover, rgba(255, 255, 255, 0.08)); color: var(--au-muted, rgba(255, 255, 255, 0.75)); font-size: 12.5px; }
+.au-eng-chip .au-eng-name { flex: none; max-width: 92px; }
+.au-eng-chip .au-eng-ic { width: 18px; height: 18px; }
+.au-eng-ic { flex: none; width: 22px; height: 22px; display: grid; place-items: center; border-radius: 6px; overflow: hidden; }
+.au-eng-ic img { width: 100%; height: 100%; object-fit: contain; pointer-events: none; }
+.au-eng-letter { background: var(--au-accent, #34d399); color: var(--au-accent-ink, #04130c); font-size: 12px; font-weight: 800; }
+.au-eng-menu { position: fixed; z-index: 2147482500; overflow-y: auto; padding: 6px; border-radius: 14px; background: var(--au-overlay, #151a22); color: var(--au-text, #fff); border: 1px solid var(--au-line-hi, rgba(255, 255, 255, 0.14)); box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55); animation: au-eng-in 0.14s ease-out; scrollbar-width: thin; scrollbar-color: color-mix(in srgb, var(--au-text, #fff) 30%, transparent) transparent; }
+@keyframes au-eng-in { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+.au-eng-row { display: flex; align-items: center; gap: 12px; width: 100%; padding: 10px 12px; border: 0; border-radius: 10px; background: transparent; color: inherit; font: inherit; font-size: 14.5px; text-align: left; cursor: pointer; }
+.au-eng-row:hover, .au-eng-row:focus-visible { background: var(--au-hover, rgba(255, 255, 255, 0.09)); outline: none; }
+.au-eng-rn { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.au-eng-radio { flex: none; width: 18px; height: 18px; border-radius: 50%; border: 2px solid color-mix(in srgb, var(--au-text, #fff) 45%, transparent); position: relative; }
+.au-eng-on .au-eng-radio { border-color: var(--au-text, #fff); }
+.au-eng-on .au-eng-radio::after { content: ""; position: absolute; inset: 3px; border-radius: 50%; background: var(--au-text, #fff); }
+@media (max-width: 640px) { .au-eng-chip .au-eng-name { max-width: 0; display: none; } .au-eng-chip { padding: 0 6px; } }
+@media (prefers-reduced-motion: reduce) { .au-eng-menu { animation: none; } }

@@ -1,0 +1,24 @@
+# Fly.io config for the music server (a second app next to Aurora). Copy to fly.toml and set `app`.
+#   fly launch --no-deploy --copy-config --name your-music-app     (inside music-server/)
+#   fly secrets set YTM_BASE=https://music.youtube.com --app your-music-app
+#   fly ips allocate-v6 --private --app your-music-app             (makes http://your-music-app.flycast)
+#   fly deploy
+# then on Aurora:  fly secrets set MUSIC_URL=http://your-music-app.flycast --app your-aurora-app
+app = "your-music-app"
+primary_region = "iad"
+
+[build]
+
+[env]
+  MUSIC_PORT = "2010"
+
+[http_service]
+  internal_port = 2010
+  force_https = false
+  auto_stop_machines = "suspend"
+  auto_start_machines = true
+  min_machines_running = 0
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "1gb"
