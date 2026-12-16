@@ -1,0 +1,32 @@
+services:
+  invisiproxy:
+    image: quiteafancyemerald/invisiproxy:8.4.2
+    build: .
+    container_name: invisiproxy
+    ports:
+      - "8080:8080"
+    restart: unless-stopped
+    # Accounts, chat and uploads live in /data. Without this volume every rebuild or
+    # recreate of the container wipes every account and signs everyone out.
+    volumes:
+      - aurora-data:/data
+    # lets the finalwisp instances finish their 30 s session drain
+    stop_grace_period: 35s
+    environment:
+      NODE_ENV: production
+      # where the Music page's server runs (the music service below)
+      MUSIC_URL: http://music:2010
+    depends_on:
+      - music
+
+  # x8rr/music: the search, album, artist and stream backend for the Music page (aurora://music)
+  music:
+    build: ./music-server
+    container_name: aurora-music
+    restart: unless-stopped
+    env_file:
+      - path: ./music-server/.env
+        required: false
+
+volumes:
+  aurora-data:
